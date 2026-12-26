@@ -30,7 +30,7 @@ final class Database
             $this->pdo->exec('PRAGMA foreign_keys = ON');
         } catch (PDOException $pdoException) {
             throw new RuntimeException(
-                'Impossible d\'ouvrir la base de données : ' . $pdoException->getMessage(),
+                "Impossible d'ouvrir la base de données : " . $pdoException->getMessage(),
                 0,
                 $pdoException
             );

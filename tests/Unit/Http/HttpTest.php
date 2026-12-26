@@ -128,21 +128,21 @@ class HttpTest extends TestCase
 
     public function testResponseWithStatus(): void
     {
-        $resp = (new Response())->withStatus(404);
+        $resp = new Response()->withStatus(404);
 
         $this->assertSame(404, $resp->getStatusCode());
     }
 
     public function testResponseWithHeader(): void
     {
-        $resp = (new Response())->withHeader('X-Foo', 'bar');
+        $resp = new Response()->withHeader('X-Foo', 'bar');
 
         $this->assertSame('bar', $resp->getHeader('X-Foo'));
     }
 
     public function testResponseWithBody(): void
     {
-        $resp = (new Response())->withBody('hello');
+        $resp = new Response()->withBody('hello');
 
         $this->assertSame('hello', $resp->getBody());
     }
@@ -191,7 +191,7 @@ class HttpTest extends TestCase
 
     public function testResponseGetHeadersReturnsAllHeaders(): void
     {
-        $resp = (new Response())
+        $resp = new Response()
             ->withHeader('X-Foo', 'foo')
             ->withHeader('X-Bar', 'bar');
 

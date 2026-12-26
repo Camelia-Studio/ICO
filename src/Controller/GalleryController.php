@@ -132,7 +132,7 @@ class GalleryController
         if ($shareKeyData === null) {
             $this->view->render('pages/gallery-private', $this->errorData(
                 'Lien de partage invalide',
-                'Ce lien de partage a expiré ou n\'existe pas.',
+                "Ce lien de partage a expiré ou n'existe pas.",
                 $shareKey,
             ));
             return;
@@ -187,7 +187,7 @@ class GalleryController
         ) {
             $this->view->render('pages/gallery-private', $this->errorData(
                 'Galerie privée introuvable',
-                'Ce dossier privé n\'existe pas ou n\'est pas accessible.',
+                "Ce dossier privé n'existe pas ou n'est pas accessible.",
                 '',
             ));
             return;

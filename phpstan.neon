@@ -10,4 +10,4 @@ parameters:
         - src/View/pages
         - src/View/layout
         - src/View/partials
-    phpVersion: 80300
+    phpVersion: 80500
