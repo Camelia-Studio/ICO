@@ -162,7 +162,7 @@ class HomeControllerTest extends TestCase
         file_put_contents($carouselDir . '/older.jpg', '');
         file_put_contents($carouselDir . '/newer.jpg', '');
 
-        (new CarouselPositionRepository($this->pdo))->saveOrder(['older.jpg', 'newer.jpg']);
+        new CarouselPositionRepository($this->pdo)->saveOrder(['older.jpg', 'newer.jpg']);
 
         $config = $this->makeConfig();
 

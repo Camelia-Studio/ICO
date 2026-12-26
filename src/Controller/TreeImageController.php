@@ -162,7 +162,7 @@ class TreeImageController
         if ($contentLength > 0 && $contentLength > $this->parseIniBytes((string) ini_get('post_max_size'))) {
             $_SESSION['error_message'] = sprintf(
                 'Le ou les fichiers dépassent la taille maximale autorisée par le serveur (%s). '
-                    . 'Réduisez la taille ou contactez l\'administrateur.',
+                    . "Réduisez la taille ou contactez l'administrateur.",
                 ini_get('post_max_size'),
             );
             return;
@@ -322,7 +322,7 @@ class TreeImageController
         $moveCount       = 0;
         $errors          = [];
 
-        if ($destinationPath === '' || $destinationPath === '0' || !is_dir($destinationPath) || !$this->albumService->isSecurePath($destinationPath)) {
+        if ($destinationPath === '' || !is_dir($destinationPath) || !$this->albumService->isSecurePath($destinationPath)) {
             $_SESSION['error_message'] = 'Dossier de destination invalide.';
             return;
         }
@@ -522,9 +522,9 @@ class TreeImageController
         $messages = [
             UPLOAD_ERR_INI_SIZE   => 'dépasse la taille maximale autorisée par le serveur',
             UPLOAD_ERR_FORM_SIZE  => 'dépasse la taille maximale autorisée par le formulaire',
-            UPLOAD_ERR_PARTIAL    => 'n\'a été que partiellement téléversé',
+            UPLOAD_ERR_PARTIAL    => "n'a été que partiellement téléversé",
             UPLOAD_ERR_NO_TMP_DIR => 'ne peut pas être stocké temporairement (dossier temporaire manquant)',
-            UPLOAD_ERR_CANT_WRITE => 'n\'a pas pu être écrit sur le disque',
+            UPLOAD_ERR_CANT_WRITE => "n'a pas pu être écrit sur le disque",
             UPLOAD_ERR_EXTENSION  => 'a été bloqué par une extension PHP',
         ];
 

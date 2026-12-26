@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ICO\Tests\Unit\Repository;
 
+use ICO\Enum\UserRole;
 use ICO\Repository\AdminRepository;
 use ICO\Tests\Support\DatabaseTestTrait;
 use PHPUnit\Framework\TestCase;
@@ -137,10 +138,26 @@ class AdminRepositoryTest extends TestCase
 
     public function testCreateInsertsAndReturnsId(): void
     {
-        $id = $this->repo->create('newuser', 'hashvalue');
+        $id = $this->repo->create('newuser', 'hashvalue', UserRole::ADMINISTRATOR);
 
         $this->assertGreaterThan(0, $id);
         $this->assertNotNull($this->repo->findById($id));
+    }
+
+    public function testCreateStoresSelectedRole(): void
+    {
+        $this->insertAdmin('main');
+        $id = $this->repo->create('visitor', 'hashvalue', UserRole::VISITOR);
+
+        $this->assertSame('visitor', $this->repo->findById($id)['role']);
+        $this->assertSame(UserRole::VISITOR, $this->repo->getEffectiveRole($id));
+    }
+
+    public function testDatabaseDefaultRoleUsesLeastPrivilege(): void
+    {
+        $id = $this->insertAdmin('implicit-role');
+
+        $this->assertSame('visitor', $this->repo->findById($id)['role']);
     }
 
     // --- update ---
@@ -162,6 +179,16 @@ class AdminRepositoryTest extends TestCase
 
         $row = $this->repo->findById($id);
         $this->assertSame('newhash', $row['password_hash']);
+    }
+
+    public function testUpdateChangesRole(): void
+    {
+        $this->insertAdmin('main');
+        $id = $this->insertAdmin('user');
+
+        $this->repo->update($id, 'user', null, UserRole::MODERATOR);
+
+        $this->assertSame('moderator', $this->repo->findById($id)['role']);
     }
 
     // --- updatePassword ---

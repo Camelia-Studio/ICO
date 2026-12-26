@@ -7,8 +7,22 @@ $db->exec('CREATE TABLE IF NOT EXISTS admins (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT \'visitor\',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )');
+
+// Migration : ajout des rôles aux installations existantes
+$admin_columns = [];
+$result = $db->query('PRAGMA table_info(admins)');
+while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
+    $admin_columns[] = $row['name'];
+}
+if (!in_array('role', $admin_columns)) {
+    $db->exec("ALTER TABLE admins ADD COLUMN role TEXT NOT NULL DEFAULT 'visitor'");
+    // Les comptes antérieurs à la gestion des rôles étaient tous administrateurs.
+    // Ce backfill reste dans la condition pour ne jamais écraser les rôles lors d'une relance.
+    $db->exec("UPDATE admins SET role = 'administrator'");
+}
 
 // Créer la nouvelle table des clés de partage
 $db->exec("CREATE TABLE IF NOT EXISTS share_keys (
@@ -47,6 +61,15 @@ $db->exec('CREATE TABLE IF NOT EXISTS album_identifiers (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )');
 
+// Droits permanents des visiteurs sur les albums privés
+$db->exec('CREATE TABLE IF NOT EXISTS user_private_album_access (
+    user_id INTEGER NOT NULL,
+    album_identifier TEXT NOT NULL,
+    PRIMARY KEY (user_id, album_identifier),
+    FOREIGN KEY (user_id) REFERENCES admins(id) ON DELETE CASCADE,
+    FOREIGN KEY (album_identifier) REFERENCES album_identifiers(identifier) ON DELETE CASCADE
+)');
+
 // Insérer un admin par défaut si la table est vide
 $result = $db->query('SELECT COUNT(*) as count FROM admins');
 $count = $result->fetchArray()['count'];
@@ -57,7 +80,7 @@ if ($count === 0) {
     $default_password = 'admin';
     $password_hash = password_hash($default_password, PASSWORD_DEFAULT);
     
-    $stmt = $db->prepare('INSERT INTO admins (username, password_hash) VALUES (:username, :password_hash)');
+    $stmt = $db->prepare("INSERT INTO admins (username, password_hash, role) VALUES (:username, :password_hash, 'administrator')");
     $stmt->bindValue(':username', $default_username, SQLITE3_TEXT);
     $stmt->bindValue(':password_hash', $password_hash, SQLITE3_TEXT);
     $stmt->execute();

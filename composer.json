@@ -8,7 +8,7 @@
         "source": "https://git.crystalyx.net/camelia-studio/ICO"
     },
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "symfony/dependency-injection": "7.4.*",
         "ext-pdo": "*",
         "ext-zip": "*",
@@ -38,7 +38,7 @@
     "config": {
         "optimize-autoloader": true,
         "platform": {
-            "php": "8.3"
+            "php": "8.5"
         }
     }
 }

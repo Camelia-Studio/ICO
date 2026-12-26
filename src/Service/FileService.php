@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ICO\Service;
 
-use Exception;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
@@ -65,11 +64,7 @@ class FileService
             return null;
         }
 
-        try {
-            $info = getimagesize($path);
-        } catch (Exception) {
-            return null;
-        }
+        $info = getimagesize($path);
 
         if ($info === false) {
             return null;

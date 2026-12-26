@@ -411,7 +411,7 @@ class TreeController
                 }
 
                 if ($destPath === $path || str_starts_with($destPath, $path . '/')) {
-                    $_SESSION['error_message'] = 'La destination ne peut pas être à l\'intérieur du dossier source.';
+                    $_SESSION['error_message'] = "La destination ne peut pas être à l'intérieur du dossier source.";
                     break;
                 }
 
@@ -620,7 +620,7 @@ class TreeController
                 }
 
                 if ($destPath === $path || str_starts_with($destPath, $path . '/')) {
-                    $_SESSION['error_message'] = 'La destination ne peut pas être à l\'intérieur du dossier source.';
+                    $_SESSION['error_message'] = "La destination ne peut pas être à l'intérieur du dossier source.";
                     break;
                 }
 

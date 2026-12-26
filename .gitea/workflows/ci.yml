@@ -8,7 +8,7 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     container:
-      image: php:8.3-cli
+      image: php:8.5-cli
 
     steps:
       - name: Install system dependencies
@@ -39,7 +39,7 @@ jobs:
     name: PHPStan
     runs-on: ubuntu-latest
     container:
-      image: php:8.3-cli
+      image: php:8.5-cli
 
     steps:
       - name: Install system dependencies
@@ -67,7 +67,7 @@ jobs:
     name: PHP-CS-Fixer
     runs-on: ubuntu-latest
     container:
-      image: php:8.3-cli
+      image: php:8.5-cli
 
     steps:
       - name: Install system dependencies
@@ -95,7 +95,7 @@ jobs:
     name: Rector
     runs-on: ubuntu-latest
     container:
-      image: php:8.3-cli
+      image: php:8.5-cli
 
     steps:
       - name: Install system dependencies

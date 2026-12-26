@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ICO\Controller;
 
-use ICO\Config\Config;
 use ICO\Http\Request;
 use ICO\Http\Response;
 use ICO\Http\TerminateException;

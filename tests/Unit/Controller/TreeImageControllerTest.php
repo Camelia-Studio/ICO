@@ -195,7 +195,7 @@ class TreeImageControllerTest extends TestCase
         } catch (TerminateException) {
         }
 
-        $this->assertSame(['b.jpg' => 0, 'a.jpg' => 1], (new CarouselPositionRepository($this->pdo))->findAll());
+        $this->assertSame(['b.jpg' => 0, 'a.jpg' => 1], new CarouselPositionRepository($this->pdo)->findAll());
 
         $_SERVER['REQUEST_METHOD'] = 'GET';
         unset($_POST['action'], $_POST['order']);
@@ -481,11 +481,11 @@ class TreeImageControllerTest extends TestCase
         $this->assertContains('clip.mp4', $names);
         $this->assertContains('photo.jpg', $names);
 
-        $videoItem = array_values(array_filter($capturedData['imageData'], fn (array $i): bool => $i['name'] === 'clip.mp4'))[0];
+        $videoItem = array_first(array_filter($capturedData['imageData'], fn (array $i): bool => $i['name'] === 'clip.mp4'));
         $this->assertSame('video', $videoItem['type']);
         $this->assertSame('video/mp4', $videoItem['mime']);
 
-        $imageItem = array_values(array_filter($capturedData['imageData'], fn (array $i): bool => $i['name'] === 'photo.jpg'))[0];
+        $imageItem = array_first(array_filter($capturedData['imageData'], fn (array $i): bool => $i['name'] === 'photo.jpg'));
         $this->assertSame('image', $imageItem['type']);
         $this->assertNull($imageItem['mime']);
     }
