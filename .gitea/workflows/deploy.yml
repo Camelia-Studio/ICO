@@ -1,0 +1,43 @@
+name: Deploy
+
+# Lancement manuel, en plus de la mise en ligne automatique par release.yml.
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: Tag de la release (X.Y.Z), inutile pour clean-old
+                required: false
+            mode:
+                description: dry-run compare sans rien modifier, deploy met en ligne, clean-old supprime l'ancien code
+                required: true
+                default: dry-run
+                type: choice
+                options:
+                    - dry-run
+                    - deploy
+                    - clean-old
+
+jobs:
+    # Garder les mêmes réglages dans release.yml.
+    deploy:
+        concurrency:
+            group: deploy-production
+            cancel-in-progress: false
+        uses: camelia-studio/ci-common/.gitea/workflows/deploy.yml@v1.1.0
+        with:
+            strategy: in-place
+            mode: ${{ inputs.mode }}
+            tag: ${{ inputs.tag }}
+            app_name: ico
+            site_dir: ico
+            # Données de l'installation : tout ce qui n'est ni ici ni dans la release est retiré du site.
+            keep_paths: >-
+                database.sqlite config.txt vestikan-config.php favicon-custom.png
+                liste_albums liste_albums_prives img_carrousel
+            cache_dir: var
+            sqlite_database: database.sqlite
+            migration_script: init-db.php
+        secrets:
+            HOST: ${{ secrets.HOST }}
+            USERNAME: ${{ secrets.USERNAME }}
+            PASSWORD: ${{ secrets.PASSWORD }}
