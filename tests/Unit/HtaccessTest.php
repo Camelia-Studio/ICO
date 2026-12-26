@@ -31,10 +31,38 @@ class HtaccessTest extends TestCase
         yield "point d'entrée" => ['index.php', false];
     }
 
+    #[DataProvider('albumPathProvider')]
+    public function testAlbumAccess(string $path, bool $denied): void
+    {
+        preg_match_all('~^\s*RewriteRule (\S+) - \[F,NC\]$~m', $this->htaccess(), $matches);
+
+        self::assertSame($denied, array_any(
+            $matches[1],
+            static fn (string $pattern): bool => preg_match('{' . $pattern . '}i', $path) === 1,
+        ));
+    }
+
+    /**
+     * @return iterable<string, array{string, bool}>
+     */
+    public static function albumPathProvider(): iterable
+    {
+        yield 'image privée' => ['liste_albums_prives/album/photo.jpg', true];
+        yield 'image privée en majuscules' => ['liste_albums_prives/album/PHOTO.JPG', true];
+        yield 'vidéo privée' => ['liste_albums_prives/album/video.mp4', true];
+        yield 'image publique' => ['liste_albums/album/photo.jpg', false];
+        yield 'vidéo publique' => ['liste_albums/album/video.mp4', false];
+        yield 'images du carrousel' => ['img_carrousel/photo.jpg', false];
+    }
+
+    private function htaccess(): string
+    {
+        return (string) file_get_contents(dirname(__DIR__, 2) . '/.htaccess');
+    }
+
     private function isDenied(string $fileName): bool
     {
-        $htaccess = (string) file_get_contents(dirname(__DIR__, 2) . '/.htaccess');
-        preg_match_all('~<FilesMatch "([^"]+)">\s+Order allow,deny\s+Deny from all\s+</FilesMatch>~', $htaccess, $matches);
+        preg_match_all('~<FilesMatch "([^"]+)">\s+Order allow,deny\s+Deny from all\s+</FilesMatch>~', $this->htaccess(), $matches);
 
         return array_any(
             $matches[1],

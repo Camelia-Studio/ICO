@@ -62,8 +62,8 @@ Options -Indexes
     Header set X-XSS-Protection "1; mode=block"
 </IfModule>
 
-# Bloquer l'accès direct aux images privées
+# Bloquer l'accès direct aux albums privés : images.php et videos.php les servent après contrôle
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^liste_albums_prives/.+\.(jpg|jpeg|png|gif)$ - [F]
+    RewriteRule ^liste_albums_prives/ - [F,NC]
 </IfModule>
