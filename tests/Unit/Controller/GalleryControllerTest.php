@@ -464,6 +464,8 @@ class GalleryControllerTest extends TestCase
         $this->assertCount(1, $capturedData['images']);
         $this->assertStringContainsString('liste_albums_prives%2Fparent-gallery%2Fchild%2Fphoto.jpg', $capturedData['images'][0]['url']);
         $this->assertStringContainsString('key=parent-key', $capturedData['images'][0]['url']);
+        $this->assertSame('galeries-privees.php?key=parent-key', array_first($capturedData['breadcrumbs'])['url']);
+        $this->assertSame(['label' => 'Child', 'url' => null], array_last($capturedData['breadcrumbs']));
     }
 
     public function testShowPrivateWithAdminPathRendersGalleryWithoutShareKey(): void

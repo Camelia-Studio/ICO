@@ -159,7 +159,7 @@ class GalleryController
             return;
         }
 
-        $this->renderPrivateGallery($currentPath, $shareKey, $shareKeyData);
+        $this->renderPrivateGallery($currentPath, $sharedRoot, $shareKey, $shareKeyData);
     }
 
     // -------------------------------------------------------------------------
@@ -193,15 +193,17 @@ class GalleryController
             return;
         }
 
+        $sharedRoot = $this->auth->getLoggedInRole() === UserRole::VISITOR
+            ? $this->privateAlbumAccessRepo?->findGrantedRootForPath((int) $this->auth->getLoggedInAdminId(), $currentPath)
+            : realpath($this->pathService->toAbsolute('liste_albums_prives'));
+        $sharedRoot = $sharedRoot ?: $currentPath;
+
         if ($this->albumService->hasSubfolders($currentPath)) {
-            $sharedRoot = $this->auth->getLoggedInRole() === UserRole::VISITOR
-                ? $this->privateAlbumAccessRepo?->findGrantedRootForPath((int) $this->auth->getLoggedInAdminId(), $currentPath)
-                : realpath($this->pathService->toAbsolute('liste_albums_prives'));
-            $this->renderPrivateNavigation($currentPath, $sharedRoot ?: $currentPath, null);
+            $this->renderPrivateNavigation($currentPath, $sharedRoot, null);
             return;
         }
 
-        $this->renderPrivateGallery($currentPath, '', []);
+        $this->renderPrivateGallery($currentPath, $sharedRoot, '', []);
     }
 
     private function showVisitorAlbums(): void
@@ -236,7 +238,7 @@ class GalleryController
     /**
      * @param array<string, mixed> $shareKeyData
      */
-    private function renderPrivateGallery(string $currentPath, string $shareKey, array $shareKeyData): void
+    private function renderPrivateGallery(string $currentPath, string $sharedRoot, string $shareKey, array $shareKeyData): void
     {
         $albumData    = $this->albumService->getAlbumInfo($currentPath);
         $shareOptions = $this->albumService->getEffectiveShareOptions($albumData, $this->config->getDefaultShareOptions());
@@ -259,6 +261,7 @@ class GalleryController
             'error_title'        => null,
             'error_message'      => null,
             'album_data'         => $albumData,
+            'breadcrumbs'        => $this->buildPrivateBreadcrumbs($currentPath, $sharedRoot, $shareKey !== '' ? $shareKey : null),
             'images'             => $images,
             'header_image'       => $this->firstImageUrl($images),
             'share_key'          => $shareKey,
