@@ -15,28 +15,26 @@
 </IfModule>
 # ---------------------------------------------------------------------------
 
+# Utiliser Require : l'ancienne syntaxe Order/Deny est sans effet sur certains hébergements.
+
 # Empêcher l'accès direct à database.sqlite
 <Files "database.sqlite">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </Files>
 
 # Protéger les fichiers .htaccess et les autres fichiers de config
 <FilesMatch "^\.">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Protection supplémentaire pour les fichiers sensibles
 <FilesMatch "\.(sqlite|db|sql)$">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Aucun .txt n'est public (config.txt, infos.txt des albums...) : PHP les lit sur le disque
 <FilesMatch "(?i)\.txt$">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Désactiver l'affichage du contenu des répertoires
@@ -44,8 +42,7 @@ Options -Indexes
 
 # Empêcher l'accès aux fichiers de backup ou temporaires
 <FilesMatch "(\~|\.bak|\.swp|\.old)$">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Protection contre les injections de fichiers

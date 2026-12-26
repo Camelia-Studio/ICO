@@ -62,7 +62,7 @@ class HtaccessTest extends TestCase
 
     private function isDenied(string $fileName): bool
     {
-        preg_match_all('~<FilesMatch "([^"]+)">\s+Order allow,deny\s+Deny from all\s+</FilesMatch>~', $this->htaccess(), $matches);
+        preg_match_all('~<FilesMatch "([^"]+)">\s+Require all denied\s+</FilesMatch>~', $this->htaccess(), $matches);
 
         return array_any(
             $matches[1],
