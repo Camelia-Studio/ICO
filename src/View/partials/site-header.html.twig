@@ -1,0 +1,20 @@
+{% set current = nav_current|default('') %}
+<a class="skip-link camelia-button" href="#contenu">Aller au contenu</a>
+<header class="site-header shell camelia-header camelia-header--floating">
+    <a class="camelia-brand" href="index.php">
+        <img src="{{ favicon_file }}" alt="" width="40" height="40">
+        <span>{{ site_name|default('ICO') }}</span>
+    </a>
+    <div class="site-header__end">
+        <nav class="camelia-nav" aria-label="Navigation principale">
+            <a href="albums.php"{% if current == 'galeries' %} aria-current="page"{% endif %}>Galeries</a>
+            <a href="admin.php"{% if current == 'admin' %} aria-current="page"{% endif %}>Administration</a>
+        </nav>
+        <div class="theme-controls" role="group" aria-label="Thème d’affichage" hidden>
+            <button class="theme-toggle" type="button" aria-label="Thème sombre" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true"></span>
+            </button>
+            <button class="theme-system" type="button" aria-label="Suivre le thème du système" aria-pressed="true">Système</button>
+        </div>
+    </div>
+</header>

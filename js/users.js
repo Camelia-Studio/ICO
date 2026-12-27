@@ -1,6 +1,6 @@
 function openAddModal() {
     updateAlbumAccessVisibility(document.getElementById('role'));
-    document.getElementById('addUserModal').style.display = 'block';
+    document.getElementById('addUserModal').showModal();
 }
 
 function editUser(button) {
@@ -16,7 +16,7 @@ function editUser(button) {
         checkbox.checked = selectedAlbums.includes(checkbox.value);
     });
     updateAlbumAccessVisibility(roleSelect);
-    document.getElementById('editUserModal').style.display = 'block';
+    document.getElementById('editUserModal').showModal();
 }
 
 function updateAlbumAccessVisibility(select) {
@@ -30,15 +30,5 @@ document.querySelectorAll('[data-role-select]').forEach((select) => {
 
 function deleteUser(id) {
     document.getElementById('delete_user_id').value = id;
-    document.getElementById('deleteUserModal').style.display = 'block';
+    document.getElementById('deleteUserModal').showModal();
 }
-
-function closeModal(modalId) {
-    document.getElementById(modalId).style.display = 'none';
-}
-
-window.onclick = function (event) {
-    if (event.target.classList.contains('modal')) {
-        event.target.style.display = 'none';
-    }
-};

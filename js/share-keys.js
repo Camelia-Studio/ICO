@@ -13,14 +13,8 @@ function copyShareUrl(button) {
     input.select();
     document.execCommand('copy');
 
-    const originalText = button.innerHTML;
-    button.innerHTML = '✓';
     button.classList.add('copied');
-
-    setTimeout(() => {
-        button.innerHTML = originalText;
-        button.classList.remove('copied');
-    }, 2000);
+    setTimeout(() => button.classList.remove('copied'), 2000);
 }
 
 function updateFilters() {

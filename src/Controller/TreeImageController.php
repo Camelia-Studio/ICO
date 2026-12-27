@@ -570,7 +570,7 @@ class TreeImageController
         $isCarousel = str_contains($currentPath, 'img_carrousel');
         $pageTitle  = $isCarousel
             ? 'Images du carrousel'
-            : 'Images de : ' . htmlspecialchars($this->albumService->getAlbumInfo($currentPath)['title']);
+            : 'Images de : ' . $this->albumService->getAlbumInfo($currentPath)['title'];
 
         $videoExts = $this->config->getVideoExtensions();
         $imageData = array_map(function (string $image) use ($currentPath, $videoExts): array {

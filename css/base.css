@@ -1,25 +1,119 @@
-/* Reset et styles de base */
+/* Socle d'ICO. Les couleurs, polices et composants viennent de css/charte/. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.page-content ul,
-.page-content ol,
-.markdown-preview ul,
-.markdown-preview ol {
-    padding-left: 1.5rem;
-}
+[hidden] { display: none !important; }
+
+/* Le reset ci-dessus retire le centrage natif des fenêtres. */
+dialog { margin: auto; }
 
 body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background-color: #121212;
-    color: #ffffff;
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
+    background: var(--camelia-bg);
+    color: var(--camelia-text);
+    font: 1rem/1.55 var(--camelia-font-body);
 }
+
+main {
+    flex: 1;
+    padding-block: var(--camelia-space-6) var(--camelia-space-7);
+}
+
+main:focus { outline: none; }
+
+h1, h2, h3, h4 {
+    font-family: var(--camelia-font-display);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+a { color: var(--camelia-accent); }
+a:hover { color: var(--camelia-accent-hover); }
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--camelia-focus);
+    outline-offset: 3px;
+}
+
+.shell {
+    width: min(100% - 2rem, 84rem);
+    margin-inline: auto;
+}
+
+.icon {
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Titre et introduction de page */
+.page-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+.page-intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--camelia-space-4);
+    margin-bottom: var(--camelia-space-6);
+}
+
+.page-intro > p:not(.camelia-badge) {
+    max-width: 45rem;
+    color: var(--camelia-muted);
+}
+
+/* Contenu Markdown */
+.page-content,
+.markdown-preview {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+:is(.page-content, .markdown-preview) > * + * { margin-top: var(--camelia-space-4); }
+:is(.page-content, .markdown-preview) :is(h1, h2, h3) { margin-top: var(--camelia-space-6); }
+:is(.page-content, .markdown-preview) > :first-child { margin-top: 0; }
+:is(.page-content, .markdown-preview) :is(ul, ol) { padding-left: var(--camelia-space-5); }
+:is(.page-content, .markdown-preview) img { max-width: 100%; height: auto; border-radius: var(--camelia-radius-control); }
+
+:is(.page-content, .markdown-preview) blockquote {
+    padding-left: var(--camelia-space-4);
+    border-left: 3px solid var(--camelia-pink);
+    color: var(--camelia-muted);
+}
+
+:is(.page-content, .markdown-preview) pre {
+    padding: var(--camelia-space-4);
+    overflow-x: auto;
+    border-radius: var(--camelia-radius-control);
+    background: var(--camelia-subtle);
+}
+
+.public-page {
+    display: grid;
+    gap: var(--camelia-space-5);
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.public-page > * { min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
     * {

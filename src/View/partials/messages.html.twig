@@ -1,5 +1,5 @@
 {% for msg in flash_messages() %}
-<div class="message {{ msg.type }}-message">
+<div class="camelia-flash camelia-flash--{{ msg.type }}">
     {{ nlBr|default(false) ? msg.text|nl2br : msg.text }}
 </div>
 {% endfor %}

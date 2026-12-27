@@ -1,12 +1,14 @@
 {% extends 'layout/base-public.html.twig' %}
 
+{% set nav_current = 'galeries' %}
+
 {% block page_title %}{{ album_info.title }} - {{ site_title }}{% endblock %}
 
 {% block extra_head %}
     {% if allow_rss is not defined or allow_rss %}
     <link rel="alternate" type="application/rss+xml" title="{{ album_info.title }}" href="{{ rss_url }}">
     {% endif %}
-    <link rel="stylesheet" href="css/lightbox.css">
+    <link rel="stylesheet" href="css/lightbox.css?v={{ version }}">
 {% endblock %}
 
 {% block body_class %}gallery-page{{ album_info.mature_content ? ' gallery-page-mature content-blurred' : '' }}{% endblock %}
@@ -14,10 +16,10 @@
 {% block content %}
     {% if album_info.mature_content %}
     <div id="mature-warning" class="mature-overlay">
-        <div class="mature-content">
-            <div class="mature-icon">🔞</div>
+        <div class="mature-content camelia-card">
+            <div class="mature-icon">{{ icon('adult') }}</div>
             <h2>Cet album contient du contenu réservé à un public averti.</h2>
-            <button onclick="acceptMatureContent()" class="mature-button">J'ai plus de 18 ans - Afficher le contenu</button>
+            <button type="button" onclick="acceptMatureContent()" class="camelia-button">J'ai plus de 18 ans - Afficher le contenu</button>
         </div>
     </div>
     {% endif %}
@@ -30,56 +32,47 @@
     </div>
     {% endif %}
 
-    <div class="gallery-info">
-        <h1>{{ album_info.title }}</h1>
+    <div class="gallery-info page-intro">
+        <h1 class="page-title">{{ album_info.title }}</h1>
         {% if album_info.description is not empty %}
         <p>{{ album_info.description|nl2br }}</p>
         {% endif %}
         {% if album_info.mature_content %}
-        <div class="mature-badge">
-            <span class="mature-badge-icon">🔞</span>
-            Contenu réservé aux plus de 18 ans
-        </div>
+        <p class="camelia-badge camelia-badge--danger">{{ icon('adult') }} Contenu réservé aux plus de 18 ans</p>
         {% endif %}
-        <div class="album-actions">
-            {% if album_info.more_info_url is not empty %}
-            <div class="more-info-button">
-                <a href="{{ album_info.more_info_url }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="action-button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="16" x2="12" y2="12"/>
-                        <line x1="12" y1="8" x2="12" y2="8"/>
-                    </svg>
-                    En savoir plus sur {{ album_info.title }}
-                </a>
-            </div>
-            {% endif %}
+        <div class="camelia-actions">
             {% if album_info.zip_download %}
-            <div class="zip-download-button">
-                <a href="{{ zip_url }}" class="action-button" download>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    Télécharger l'album en ZIP
-                </a>
-            </div>
+            <a href="{{ zip_url }}" class="camelia-button" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Télécharger l'album en ZIP
+            </a>
+            {% endif %}
+            {% if album_info.more_info_url is not empty %}
+            <a href="{{ album_info.more_info_url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="camelia-button camelia-button--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="8"/>
+                </svg>
+                En savoir plus sur {{ album_info.title }}
+            </a>
             {% endif %}
             {% if allow_rss is not defined or allow_rss %}
-            <div class="rss-button">
-                <a href="{{ rss_url }}" class="action-button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 11a9 9 0 0 1 9 9"/>
-                        <path d="M4 4a16 16 0 0 1 16 16"/>
-                        <circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
-                    </svg>
-                    S'abonner au flux RSS
-                </a>
-            </div>
+            <a href="{{ rss_url }}" class="camelia-button camelia-button--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 11a9 9 0 0 1 9 9"/>
+                    <path d="M4 4a16 16 0 0 1 16 16"/>
+                    <circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                S'abonner au flux RSS
+            </a>
             {% endif %}
         </div>
     </div>
@@ -137,7 +130,7 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/gallery.js"></script>
-    <script src="js/scroll-top.js"></script>
-    <script src="js/lightbox.js"></script>
+    <script src="js/gallery.js?v={{ version }}"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
+    <script src="js/lightbox.js?v={{ version }}"></script>
 {% endblock %}

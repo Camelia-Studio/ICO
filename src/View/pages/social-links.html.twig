@@ -5,60 +5,61 @@
 {% block content %}
     <div class="admin-header">
         <h1>Liens sociaux</h1>
-        <div class="admin-actions">
-            <a href="liens-sociaux.php?action=new" class="action-button action-button-success">+ Ajouter</a>
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <a href="liens-sociaux.php?action=new" class="camelia-button">+ Ajouter</a>
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
     <div class="admin-content">
         {% if success_message != '' %}
-            <div class="message success-message">{{ success_message }}</div>
+            <div class="camelia-flash camelia-flash--success">{{ success_message }}</div>
         {% endif %}
         {% if error_message != '' %}
-            <div class="message error-message">{{ error_message }}</div>
+            <div class="camelia-flash camelia-flash--error">{{ error_message }}</div>
         {% endif %}
 
         <div class="keys-list">
             {% if links|length > 1 %}
-            <p class="form-help">Glissez-déposez les lignes pour réordonner les liens.</p>
+            <p class="camelia-help">Glissez-déposez les lignes pour réordonner les liens.</p>
             {% endif %}
-            <table class="admin-table" id="socialLinksTable" data-reorderable="{{ links|length > 1 ? '1' : '0' }}">
+            <div class="camelia-table-wrap" role="region" aria-label="Liens sociaux" tabindex="0">
+            <table class="camelia-table" id="socialLinksTable" data-reorderable="{{ links|length > 1 ? '1' : '0' }}">
                 <thead>
                     <tr>
-                        <th></th>
-                        <th>Nom</th>
-                        <th>URL</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+                        <th scope="col"><span class="visually-hidden">Ordre</span></th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">URL</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for link in links %}
                     <tr data-id="{{ link.id }}">
-                        <td class="drag-handle-cell"><span class="row-drag-handle" title="Glisser pour réordonner">⠿</span></td>
+                        <td class="drag-handle-cell"><span class="row-drag-handle" title="Glisser pour réordonner">{{ icon('grip') }}</span></td>
                         <td>{{ link.label }}</td>
                         <td>
                             <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
-                               class="footer-link" style="word-break:break-all;">
+                               class="cell-url">
                                 {{ link.url }}
                             </a>
                         </td>
                         <td>
                             {% if link.is_active %}
-                                <span class="status-badge status-active">Actif</span>
+                                <span class="camelia-badge camelia-badge--success">Actif</span>
                             {% else %}
-                                <span class="status-badge status-expired">Inactif</span>
+                                <span class="camelia-badge">Inactif</span>
                             {% endif %}
                         </td>
                         <td class="actions-cell">
                             <a href="liens-sociaux.php?action=edit&id={{ link.id }}"
-                               class="tree-button" title="Modifier">✏️</a>
+                               class="tree-button" title="Modifier">{{ icon('pencil') }}</a>
                             <form method="post" action="liens-sociaux.php?action=delete" style="display:inline;">
                                 <input type="hidden" name="id" value="{{ link.id }}">
                                 <button type="submit" class="tree-button tree-button-danger"
                                         title="Supprimer"
-                                        onclick="return confirm('Supprimer ce lien ?')">🗑️</button>
+                                        onclick="return confirm('Supprimer ce lien ?')">{{ icon('trash') }}</button>
                             </form>
                         </td>
                     </tr>
@@ -69,6 +70,7 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 
@@ -76,6 +78,6 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/social-links-reorder.js"></script>
-    <script src="js/scroll-top.js"></script>
+    <script src="js/social-links-reorder.js?v={{ version }}"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
 {% endblock %}

@@ -1,0 +1,13 @@
+<footer class="site-footer shell camelia-footer">
+    <p>
+        Site propulsé grâce à <a href="https://git.crystalyx.net/camelia-studio/ICO" target="_blank" rel="noopener noreferrer">ICO</a>
+        version {{ version }}
+    </p>
+    {% if social_links|default([])|length > 0 %}
+    <nav aria-label="Réseaux sociaux">
+        {% for link in social_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+        {% endfor %}
+    </nav>
+    {% endif %}
+</footer>

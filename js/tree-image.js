@@ -35,7 +35,7 @@ function deleteImage(imageName) {
         `;
         form.submit();
     };
-    document.getElementById('deleteImageModal').style.display = 'block';
+    document.getElementById('deleteImageModal').showModal();
 }
 
 function deleteSelected() {
@@ -45,7 +45,7 @@ function deleteSelected() {
         document.getElementById('formAction').value = 'delete';
         document.getElementById('imagesForm').submit();
     };
-    document.getElementById('deleteImageModal').style.display = 'block';
+    document.getElementById('deleteImageModal').showModal();
 }
 
 function confirmDeleteImage() {
@@ -53,11 +53,6 @@ function confirmDeleteImage() {
         pendingDeleteAction();
         pendingDeleteAction = null;
     }
-}
-
-function closeImageModal() {
-    document.getElementById('deleteImageModal').style.display = 'none';
-    pendingDeleteAction = null;
 }
 
 function toggleTop(imageName) {
@@ -94,9 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const deleteModal = document.getElementById('deleteImageModal');
     if (deleteModal) {
-        deleteModal.addEventListener('click', function (e) {
-            if (e.target === deleteModal) closeImageModal();
-        });
+        deleteModal.addEventListener('close', function () { pendingDeleteAction = null; });
     }
 
     const modal           = document.getElementById('uploadModal');
@@ -108,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
         uploadForm.addEventListener('submit', function () {
             const fileInput = this.querySelector('input[type="file"]');
             if (fileInput && fileInput.files && fileInput.files.length > 0) {
-                modal.style.display = 'block';
+                modal.showModal();
             }
         });
     }
@@ -116,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (imageUploadForm) {
         imageUploadForm.addEventListener('change', function () {
             if (this.files && this.files.length > 0) {
-                modal.style.display = 'block';
+                modal.showModal();
                 uploadForm.submit();
             }
         });
@@ -138,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const dataTransfer = new DataTransfer();
                 for (let file of files) { dataTransfer.items.add(file); }
                 imageUploadForm.files = dataTransfer.files;
-                modal.style.display = 'block';
+                modal.showModal();
                 uploadForm.submit();
             }
         });

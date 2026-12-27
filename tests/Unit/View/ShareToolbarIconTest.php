@@ -81,7 +81,7 @@ class ShareToolbarIconTest extends TestCase
 
     private function extractActionMarkup(string $html, string $label): string
     {
-        $pattern = '~<(?:button|a)\b[^>]*class="action-button"[^>]*>.*?' . preg_quote($label, '~') . '.*?</(?:button|a)>~s';
+        $pattern = '~<(?:button|a)\b[^>]*class="camelia-button[^"]*"[^>]*>.*?' . preg_quote($label, '~') . '.*?</(?:button|a)>~s';
 
         $this->assertMatchesRegularExpression($pattern, $html);
         preg_match($pattern, $html, $matches);
