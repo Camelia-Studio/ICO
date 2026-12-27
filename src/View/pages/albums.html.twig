@@ -38,7 +38,7 @@
                                 style="background-image: url('{{ image is iterable ? image.url : image }}')">
                             </div>
                             {% if image is iterable and image.is_mature %}
-                                <div class="mature-preview-indicator">🔞</div>
+                                <div class="mature-preview-indicator">{{ icon('adult') }}</div>
                             {% endif %}
                         </div>
                     {% endfor %}

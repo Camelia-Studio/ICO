@@ -14,6 +14,7 @@ use ICO\Repository\ShareKeyRepository;
 use ICO\Service\AlbumService;
 use ICO\Service\AuthService;
 use ICO\Service\FileService;
+use ICO\View\Icon;
 use ICO\View\ViewRenderer;
 
 /**
@@ -217,7 +218,7 @@ class TreeController
         $shareOptions = $this->effectiveShareOptions($info);
 
         return sprintf(
-            '<button onclick="editFolder(\'%s\', \'%s\', \'%s\', %s, \'%s\', %s, %s, %s, \'%s\', %s)" class="tree-button">✏️</button>',
+            '<button onclick="editFolder(\'%s\', \'%s\', \'%s\', %s, \'%s\', %s, %s, %s, \'%s\', %s)" class="tree-button" title="Modifier">' . Icon::svg('pencil') . '</button>',
             htmlspecialchars($relativePath),
             rawurlencode($info['title']),
             rawurlencode($info['description']),
@@ -237,7 +238,7 @@ class TreeController
     private function createSubfolderButton(string $relativePath, string $shareOptionsMode, array $shareOptions): string
     {
         return sprintf(
-            '<button onclick="createSubfolder(\'%s\', \'%s\', %s)" class="tree-button" title="Nouveau sous-dossier">+</button>',
+            '<button onclick="createSubfolder(\'%s\', \'%s\', %s)" class="tree-button" title="Nouveau sous-dossier">' . Icon::svg('plus') . '</button>',
             htmlspecialchars($relativePath),
             $shareOptionsMode,
             $this->shareOptionsJsArgs($shareOptions),
@@ -250,10 +251,11 @@ class TreeController
     private function treeTitle(string $icon, array $info, int $imageCount = 0): string
     {
         $parts = [
-            '<span class="tree-link"><span class="folder-icon">' . $icon . '</span> ' . htmlspecialchars($info['title']),
+            '<span class="tree-link"><span class="folder-icon">' . Icon::svg($icon) . '</span> ' . htmlspecialchars($info['title']),
         ];
         if ($info['mature_content']) {
-            $parts[] = ' <span class="mature-warning">🔞</span>';
+            $parts[] = ' <span class="mature-warning" title="Réservé aux plus de 18 ans">' . Icon::svg('adult')
+                . '<span class="visually-hidden">Réservé aux plus de 18 ans</span></span>';
         }
 
         if ($imageCount > 0) {
@@ -687,9 +689,9 @@ class TreeController
     {
         return '<li class="tree-item carousel-folder' . ($carouselPath === $currentPath ? ' active' : '') . '">'
             . '<div class="tree-item-content">'
-            . '<span class="tree-link"><span class="folder-icon">🎞️</span> Images du carrousel</span>'
+            . '<span class="tree-link"><span class="folder-icon">' . Icon::svg('film') . '</span> Images du carrousel</span>'
             . '<div class="tree-actions">'
-            . '<a href="arbre-img.php?path=' . urlencode($this->relPath($carouselPath)) . '" class="tree-button carousel-button" title="Gérer les images">🖼️</a>'
+            . '<a href="arbre-img.php?path=' . urlencode($this->relPath($carouselPath)) . '" class="tree-button carousel-button" title="Gérer les images">' . Icon::svg('image') . '</a>'
             . '</div></div></li>';
     }
 
@@ -699,7 +701,7 @@ class TreeController
         $effectiveOptions  = $this->effectiveShareOptions($info);
         $rootRelPath       = $this->relPath($path);
         $actions           = [
-            '<a href="albums.php?path=' . urlencode($rootRelPath) . '" class="tree-button" target="_blank" title="Voir en mode public" style="text-decoration: none">👁️</a>',
+            '<a href="albums.php?path=' . urlencode($rootRelPath) . '" class="tree-button" target="_blank" title="Voir en mode public">' . Icon::svg('eye') . '</a>',
             $this->editFolderButton(
                 $rootRelPath,
                 $info,
@@ -711,7 +713,7 @@ class TreeController
 
         return '<li class="tree-item root-folder' . ($path === $currentPath ? ' active' : '') . '">'
             . '<div class="tree-item-content">'
-            . $this->treeTitle('📁', $info)
+            . $this->treeTitle('folder', $info)
             . '<div class="tree-actions">' . implode('', $actions) . '</div></div>';
     }
 
@@ -726,13 +728,13 @@ class TreeController
         $actions       = [];
 
         if ($hasSubfolders) {
-            $actions[] = '<a href="albums.php?path=' . urlencode($relativePath) . '" class="tree-button" target="_blank" title="Voir en mode public" style="text-decoration: none">👁️</a>';
+            $actions[] = '<a href="albums.php?path=' . urlencode($relativePath) . '" class="tree-button" target="_blank" title="Voir en mode public">' . Icon::svg('eye') . '</a>';
         } elseif ($hasImages) {
-            $actions[] = '<a href="galeries.php?path=' . urlencode($relativePath) . '" class="tree-button" target="_blank" title="Voir en mode public" style="text-decoration: none">👁️</a>';
+            $actions[] = '<a href="galeries.php?path=' . urlencode($relativePath) . '" class="tree-button" target="_blank" title="Voir en mode public">' . Icon::svg('eye') . '</a>';
         }
 
         if (!$hasSubfolders) {
-            $actions[] = '<a href="arbre-img.php?path=' . urlencode($relativePath) . '" class="tree-button" style="text-decoration: none">🖼️</a>';
+            $actions[] = '<a href="arbre-img.php?path=' . urlencode($relativePath) . '" class="tree-button" title="Gérer les images">' . Icon::svg('image') . '</a>';
         }
 
         $actions[] = $this->editFolderButton($relativePath, $info, !$hasSubfolders && $hasImages, $hasSubfolders);
@@ -741,12 +743,12 @@ class TreeController
             $actions[] = $this->createSubfolderButton($relativePath, $this->shareOptionsMode($info), $this->effectiveShareOptions($info));
         }
 
-        $actions[] = '<button onclick="moveFolder(\'' . htmlspecialchars($relativePath) . "', '" . rawurlencode($info['title']) . '\')" class="tree-button" title="Déplacer">↪</button>';
-        $actions[] = '<button onclick="deleteFolder(\'' . htmlspecialchars($relativePath) . '\')" class="tree-button tree-button-danger">🗑️</button>';
+        $actions[] = '<button onclick="moveFolder(\'' . htmlspecialchars($relativePath) . "', '" . rawurlencode($info['title']) . '\')" class="tree-button" title="Déplacer">' . Icon::svg('move') . '</button>';
+        $actions[] = '<button onclick="deleteFolder(\'' . htmlspecialchars($relativePath) . '\')" class="tree-button tree-button-danger" title="Supprimer">' . Icon::svg('trash') . '</button>';
 
         return '<li class="tree-item' . ($isCurrentPath ? ' active' : '') . '">'
             . '<div class="tree-item-content">'
-            . $this->treeTitle('📁', $info, $imageCount)
+            . $this->treeTitle('folder', $info, $imageCount)
             . '<div class="tree-actions">' . implode('', $actions) . '</div></div>'
             . $this->generatePublicTree($fullPath, $currentPath)
             . '</li>';
@@ -789,7 +791,7 @@ class TreeController
 
         return '<li class="tree-item root-folder' . ($path === $currentPath ? ' active' : '') . '">'
             . '<div class="tree-item-content">'
-            . $this->treeTitle('🔒', $info)
+            . $this->treeTitle('lock', $info)
             . '<div class="tree-actions">' . implode('', $actions) . '</div></div>';
     }
 
@@ -813,7 +815,7 @@ class TreeController
                 $actions[] = $this->privateGalleryButton($relPath);
             }
 
-            $actions[] = '<a href="arbre-img-prive.php?path=' . urlencode($relPath) . '&private=1" class="tree-button" style="text-decoration: none">🖼️</a>';
+            $actions[] = '<a href="arbre-img-prive.php?path=' . urlencode($relPath) . '&private=1" class="tree-button" title="Gérer les images">' . Icon::svg('image') . '</a>';
             if ($hasImages) {
                 $actions[] = $this->generateShareLinkButton($relPath, $info);
             }
@@ -825,12 +827,12 @@ class TreeController
             $actions[] = $this->createSubfolderButton($relPath, $this->shareOptionsMode($info), $this->effectiveShareOptions($info));
         }
 
-        $actions[] = '<button onclick="moveFolder(\'' . htmlspecialchars($relPath) . "', '" . rawurlencode($info['title']) . '\')" class="tree-button" title="Déplacer">↪</button>';
-        $actions[] = '<button onclick="deleteFolder(\'' . htmlspecialchars($relPath) . '\')" class="tree-button tree-button-danger">🗑️</button>';
+        $actions[] = '<button onclick="moveFolder(\'' . htmlspecialchars($relPath) . "', '" . rawurlencode($info['title']) . '\')" class="tree-button" title="Déplacer">' . Icon::svg('move') . '</button>';
+        $actions[] = '<button onclick="deleteFolder(\'' . htmlspecialchars($relPath) . '\')" class="tree-button tree-button-danger" title="Supprimer">' . Icon::svg('trash') . '</button>';
 
         return '<li class="tree-item' . ($isCurrentPath ? ' active' : '') . '">'
             . '<div class="tree-item-content">'
-            . $this->treeTitle('🔒', $info, $imageCount)
+            . $this->treeTitle('lock', $info, $imageCount)
             . '<div class="tree-actions">' . implode('', $actions) . '</div></div>'
             . $this->generatePrivateTree($fullPath, $currentPath)
             . '</li>';
@@ -840,7 +842,7 @@ class TreeController
     {
         return '<a href="galeries-privees.php?path='
             . urlencode($relPath)
-            . '" class="tree-button" target="_blank" title="Accéder à la galerie privée" style="text-decoration: none">👁️</a>';
+            . '" class="tree-button" target="_blank" title="Accéder à la galerie privée">' . Icon::svg('eye') . '</a>';
     }
 
     /**
@@ -854,7 +856,7 @@ class TreeController
             . htmlspecialchars(addslashes($info['title']))
             . "', "
             . $this->shareOptionsJsArgs($this->effectiveShareOptions($info))
-            . ')" class="tree-button tree-button-share" title="Générer un lien de partage">🔗</button>';
+            . ')" class="tree-button tree-button-share" title="Générer un lien de partage">' . Icon::svg('link') . '</button>';
     }
 
     // -------------------------------------------------------------------------

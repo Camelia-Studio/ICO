@@ -57,10 +57,10 @@
                                 <button type="button" onclick="toggleTop('{{ item.name|e('js') }}')"
                                     class="tree-button {{ item.isTop ? 'tree-button-top' : '' }}"
                                     title="{{ item.isTop ? 'Retirer des tops' : 'Mettre en top' }}">
-                                    ⭐
+                                    {{ icon('star') }}
                                 </button>
                                 <button type="button" onclick="deleteImage('{{ item.name|e('js') }}')"
-                                    class="tree-button tree-button-danger">🗑️</button>
+                                    class="tree-button tree-button-danger" title="Supprimer">{{ icon('trash') }}</button>
                             </div>
                         </div>
                     </div>

@@ -24,8 +24,9 @@
 }
 
 .mature-icon {
+    display: flex;
+    color: var(--camelia-accent);
     font-size: 3rem;
-    line-height: 1;
 }
 
 /* Image d'en-tête */

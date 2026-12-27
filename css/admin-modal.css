@@ -108,7 +108,8 @@
     z-index: 2;
     bottom: var(--camelia-space-2);
     left: var(--camelia-space-2);
-    padding: var(--camelia-space-1) var(--camelia-space-3);
+    display: flex;
+    padding: var(--camelia-space-2);
     border: 1px solid var(--camelia-line);
     border-radius: var(--camelia-radius-control);
     background: var(--camelia-surface);

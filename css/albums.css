@@ -91,4 +91,9 @@
     z-index: 1;
     top: var(--camelia-space-1);
     right: var(--camelia-space-1);
+    display: flex;
+    padding: var(--camelia-space-1);
+    border-radius: 50%;
+    background: var(--camelia-surface);
+    color: var(--camelia-accent);
 }

@@ -60,7 +60,7 @@
                                class="image-checkbox" onchange="updateActionButtons()">
                         <div class="image-wrapper">
                             {% if isCarousel %}
-                            <span class="drag-handle" title="Glisser pour réordonner">⠿</span>
+                            <span class="drag-handle" title="Glisser pour réordonner">{{ icon('grip') }}</span>
                             {% endif %}
                             <a href="{{ item.shareUrl }}" target="_blank" class="image-share-link">
                                 {% if item.type == 'video' %}
@@ -75,10 +75,10 @@
                                     title="{{ isCarousel
                                         ? (item.isTop ? 'Retirer de la première position' : 'Définir comme première image du carrousel')
                                         : (item.isTop ? 'Retirer des tops' : 'Mettre en top') }}">
-                                    ⭐
+                                    {{ icon('star') }}
                                 </button>
                                 <button type="button" onclick="deleteImage('{{ item.name|e('js') }}')"
-                                    class="tree-button tree-button-danger">🗑️</button>
+                                    class="tree-button tree-button-danger" title="Supprimer">{{ icon('trash') }}</button>
                             </div>
                         </div>
                     </div>

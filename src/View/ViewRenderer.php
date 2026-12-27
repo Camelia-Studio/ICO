@@ -45,6 +45,8 @@ class ViewRenderer
             static fn (string $date, string $fmt = 'd/m/Y'): string => date($fmt, (int) strtotime($date)),
         ));
 
+        $this->twig->addFunction(new TwigFunction('icon', Icon::svg(...), ['is_safe' => ['html']]));
+
         $this->twig->addFunction(new TwigFunction(
             'flash_messages',
             static function (): array {

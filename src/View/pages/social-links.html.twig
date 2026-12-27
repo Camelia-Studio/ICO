@@ -37,7 +37,7 @@
                 <tbody>
                     {% for link in links %}
                     <tr data-id="{{ link.id }}">
-                        <td class="drag-handle-cell"><span class="row-drag-handle" title="Glisser pour réordonner">⠿</span></td>
+                        <td class="drag-handle-cell"><span class="row-drag-handle" title="Glisser pour réordonner">{{ icon('grip') }}</span></td>
                         <td>{{ link.label }}</td>
                         <td>
                             <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
@@ -54,12 +54,12 @@
                         </td>
                         <td class="actions-cell">
                             <a href="liens-sociaux.php?action=edit&id={{ link.id }}"
-                               class="tree-button" title="Modifier">✏️</a>
+                               class="tree-button" title="Modifier">{{ icon('pencil') }}</a>
                             <form method="post" action="liens-sociaux.php?action=delete" style="display:inline;">
                                 <input type="hidden" name="id" value="{{ link.id }}">
                                 <button type="submit" class="tree-button tree-button-danger"
                                         title="Supprimer"
-                                        onclick="return confirm('Supprimer ce lien ?')">🗑️</button>
+                                        onclick="return confirm('Supprimer ce lien ?')">{{ icon('trash') }}</button>
                             </form>
                         </td>
                     </tr>

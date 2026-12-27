@@ -17,7 +17,7 @@
     {% if album_info.mature_content %}
     <div id="mature-warning" class="mature-overlay">
         <div class="mature-content camelia-card">
-            <div class="mature-icon">🔞</div>
+            <div class="mature-icon">{{ icon('adult') }}</div>
             <h2>Cet album contient du contenu réservé à un public averti.</h2>
             <button type="button" onclick="acceptMatureContent()" class="camelia-button">J'ai plus de 18 ans - Afficher le contenu</button>
         </div>
@@ -38,7 +38,7 @@
         <p>{{ album_info.description|nl2br }}</p>
         {% endif %}
         {% if album_info.mature_content %}
-        <p class="camelia-badge camelia-badge--danger">🔞 Contenu réservé aux plus de 18 ans</p>
+        <p class="camelia-badge camelia-badge--danger">{{ icon('adult') }} Contenu réservé aux plus de 18 ans</p>
         {% endif %}
         <div class="camelia-actions">
             {% if album_info.zip_download %}

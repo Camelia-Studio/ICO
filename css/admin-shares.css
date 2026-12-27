@@ -16,7 +16,9 @@
 
 .options-cell { white-space: nowrap; }
 
-.opt-off {
-    opacity: 0.25;
-    filter: grayscale(1);
+.opt-badge {
+    display: inline-flex;
+    margin-right: var(--camelia-space-1);
 }
+
+.opt-off { opacity: 0.25; }

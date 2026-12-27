@@ -53,14 +53,14 @@
                                 data-role="{{ user.role }}"
                                 data-is-main="{{ user.is_main ? '1' : '0' }}"
                                 data-private-albums="{{ user.album_identifiers|json_encode }}"
-                                class="tree-button">
-                                ✏️
+                                class="tree-button" title="Modifier">
+                                {{ icon('pencil') }}
                             </button>
                             {% endif %}
                             {% if user.can_manage and not user.is_main and not user.is_current %}
                             <button onclick="deleteUser({{ user.id }})"
-                                class="tree-button tree-button-danger">
-                                🗑️
+                                class="tree-button tree-button-danger" title="Supprimer">
+                                {{ icon('trash') }}
                             </button>
                             {% endif %}
                         </td>

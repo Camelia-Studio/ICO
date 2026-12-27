@@ -30,7 +30,15 @@
     overflow-wrap: anywhere;
 }
 
-.folder-icon { font-size: 1.2rem; }
+.folder-icon,
+.mature-warning { display: inline-flex; }
+
+.folder-icon { color: var(--camelia-muted); }
+
+.mature-warning {
+    color: var(--camelia-accent);
+    vertical-align: middle;
+}
 
 /* Racine et carrousel */
 .root-folder > .tree-item-content,
@@ -80,12 +88,24 @@
     color: var(--camelia-text);
 }
 
-.tree-button-danger:hover { border-color: var(--camelia-accent); }
+.tree-button-danger { color: var(--camelia-accent); }
+
+.tree-button-danger:hover {
+    border-color: var(--camelia-accent);
+    color: var(--camelia-accent-hover);
+}
 
 .tree-button-top {
     border-color: var(--camelia-accent);
     background: var(--camelia-accent);
+    color: var(--camelia-on-accent);
 }
+
+.tree-button-top .icon { fill: currentColor; }
+
+/* Le bouton de copie contient les deux icônes ; la coche confirme la copie. */
+.tree-button:not(.copied) .icon-check,
+.tree-button.copied .icon-copy { display: none; }
 
 .tree-button.copied {
     border-color: var(--camelia-leaf);

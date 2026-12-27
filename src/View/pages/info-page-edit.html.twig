@@ -39,7 +39,7 @@
                            style="flex:1;">
                     <button type="button" class="camelia-button camelia-button--secondary"
                             onclick="document.getElementById('slug').value = generateSlug(document.getElementById('title').value);"
-                            title="Regénérer depuis le titre">↺</button>
+                            title="Regénérer depuis le titre">{{ icon('refresh') }}</button>
                 </div>
                 <small class="camelia-help">Identifiant dans l'URL : <code>page.php?slug=<span id="slug-preview">{{ page.slug|default('mon-slug') }}</span></code></small>
             </div>
@@ -50,10 +50,10 @@
                     <button type="button" data-md-action="heading" title="Titre">H</button>
                     <button type="button" data-md-action="bold" title="Gras"><strong>G</strong></button>
                     <button type="button" data-md-action="italic" title="Italique"><em>I</em></button>
-                    <button type="button" data-md-action="link" title="Lien">🔗</button>
-                    <button type="button" data-md-action="ul" title="Liste à puces">☰</button>
+                    <button type="button" data-md-action="link" title="Lien">{{ icon('link') }}</button>
+                    <button type="button" data-md-action="ul" title="Liste à puces">{{ icon('list') }}</button>
                     <button type="button" data-md-action="ol" title="Liste numérotée">1.</button>
-                    <button type="button" data-md-action="quote" title="Citation">❝</button>
+                    <button type="button" data-md-action="quote" title="Citation">{{ icon('quote') }}</button>
                     <button type="button" data-md-action="code" title="Code">&lt;/&gt;</button>
                 </div>
                 <div class="markdown-editor">

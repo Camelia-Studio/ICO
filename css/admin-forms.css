@@ -38,7 +38,14 @@
     gap: var(--camelia-space-2);
 }
 
+.toggle-warning {
+    display: inline-flex;
+    color: var(--camelia-accent);
+}
+
 .markdown-toolbar button {
+    display: inline-grid;
+    place-items: center;
     min-width: var(--camelia-control-height);
     min-height: var(--camelia-control-height);
     padding-inline: var(--camelia-space-2);

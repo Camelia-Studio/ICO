@@ -18,7 +18,7 @@
             <div class="share-url-container">
                 <input type="text" value="{{ shareUrl }}"
                     class="camelia-input share-url-input" readonly onclick="this.select()">
-                <button onclick="copyShareUrl(this)" class="tree-button" title="Copier">📋</button>
+                <button onclick="copyShareUrl(this)" class="tree-button" title="Copier">{{ icon('copy') }}{{ icon('check') }}</button>
             </div>
         </div>
         {% endif %}
@@ -50,7 +50,7 @@
                     <label class="camelia-check">
                         <input type="checkbox" name="mature_content" id="mature_content">
                         <span class="toggle-text">Contenu réservé aux plus de 18 ans</span>
-                        <span class="toggle-warning">⚠️</span>
+                        <span class="toggle-warning">{{ icon('warning') }}</span>
                     </label>
                 </div>
                 <div class="camelia-field" id="create_more_info_url_field" style="display: none;">
@@ -129,7 +129,7 @@
                     <label class="camelia-check">
                         <input type="checkbox" name="mature_content" id="edit_mature_content">
                         <span class="toggle-text">Contenu réservé aux plus de 18 ans</span>
-                        <span class="toggle-warning">⚠️</span>
+                        <span class="toggle-warning">{{ icon('warning') }}</span>
                     </label>
                 </div>
                 <div class="camelia-field" id="edit_more_info_url_field">

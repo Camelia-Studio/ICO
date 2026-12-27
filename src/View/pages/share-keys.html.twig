@@ -1,9 +1,9 @@
 {% extends 'layout/base.html.twig' %}
 
 {% macro render_options(opts) %}
-    <span class="opt-badge {{ opts.download ? 'opt-on' : 'opt-off' }}" title="Téléchargement">⬇️</span>
-    <span class="opt-badge {{ opts.source ? 'opt-on' : 'opt-off' }}" title="Source">🔍</span>
-    <span class="opt-badge {{ opts.share ? 'opt-on' : 'opt-off' }}" title="Partager">🔗</span>
+    <span class="opt-badge {{ opts.download ? 'opt-on' : 'opt-off' }}" title="Téléchargement">{{ icon('download') }}</span>
+    <span class="opt-badge {{ opts.source ? 'opt-on' : 'opt-off' }}" title="Source">{{ icon('search') }}</span>
+    <span class="opt-badge {{ opts.share ? 'opt-on' : 'opt-off' }}" title="Partager">{{ icon('link') }}</span>
 {% endmacro %}
 
 {% block page_title %}Gestion des clés de partage - {{ site_title }}{% endblock %}
@@ -71,7 +71,7 @@
                         <td title="{{ key.path }}">
                             {{ key.album_title }}
                             {% if key.album_mature %}
-                                <span class="mature-warning">🔞</span>
+                                <span class="mature-warning" title="Réservé aux plus de 18 ans">{{ icon('adult') }}<span class="visually-hidden">Réservé aux plus de 18 ans</span></span>
                             {% endif %}
                         </td>
                         <td>
@@ -79,7 +79,7 @@
                             <div class="share-url">
                                 <input type="text" readonly value="{{ key.share_url }}"
                                        class="camelia-input share-url-input" onclick="this.select()">
-                                <button onclick="copyShareUrl(this)" class="tree-button" title="Copier">📋</button>
+                                <button onclick="copyShareUrl(this)" class="tree-button" title="Copier">{{ icon('copy') }}{{ icon('check') }}</button>
                             </div>
                             {% else %}
                             <span class="expired-text">Expirée</span>
@@ -93,9 +93,9 @@
                             <form method="post" style="display: inline;">
                                 <input type="hidden" name="action" value="delete_key">
                                 <input type="hidden" name="key_id" value="{{ key.id }}">
-                                <button type="submit" class="tree-button tree-button-danger"
+                                <button type="submit" class="tree-button tree-button-danger" title="Supprimer"
                                         onclick="return confirm('Voulez-vous vraiment supprimer cette clé ?')">
-                                    🗑️
+                                    {{ icon('trash') }}
                                 </button>
                             </form>
                         </td>

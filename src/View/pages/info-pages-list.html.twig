@@ -50,18 +50,18 @@
                             {% if page.is_published %}
                             {% set pageUrl = base_url ~ '/page.php?slug=' ~ page.slug|url_encode %}
                             <a href="{{ pageUrl }}"
-                               target="_blank" class="tree-button" title="Voir la page">👁</a>
+                               target="_blank" class="tree-button" title="Voir la page">{{ icon('eye') }}</a>
                             <button type="button" class="tree-button"
                                     title="Copier le lien"
-                                    onclick="copyPageUrl(this, '{{ pageUrl|e('js') }}')">📋</button>
+                                    onclick="copyPageUrl(this, '{{ pageUrl|e('js') }}')">{{ icon('copy') }}{{ icon('check') }}</button>
                             {% endif %}
                             <a href="pages-info.php?action=edit&id={{ page.id }}"
-                               class="tree-button" title="Modifier">✏️</a>
+                               class="tree-button" title="Modifier">{{ icon('pencil') }}</a>
                             <form method="post" action="pages-info.php?action=delete" style="display:inline;">
                                 <input type="hidden" name="id" value="{{ page.id }}">
                                 <button type="submit" class="tree-button tree-button-danger"
                                         title="Supprimer"
-                                        onclick="return confirm('Supprimer définitivement cette page ?')">🗑️</button>
+                                        onclick="return confirm('Supprimer définitivement cette page ?')">{{ icon('trash') }}</button>
                             </form>
                         </td>
                     </tr>
@@ -84,13 +84,8 @@
     <script>
     function copyPageUrl(button, url) {
         navigator.clipboard.writeText(url).then(() => {
-            const original = button.innerHTML;
-            button.innerHTML = '✓';
             button.classList.add('copied');
-            setTimeout(() => {
-                button.innerHTML = original;
-                button.classList.remove('copied');
-            }, 2000);
+            setTimeout(() => button.classList.remove('copied'), 2000);
         });
     }
     </script>
