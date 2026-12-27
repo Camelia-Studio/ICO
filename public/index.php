@@ -53,6 +53,7 @@ $container = Container::build($projectRoot, $config);
 
 $view = $container->get(ViewRenderer::class);
 $view->addGlobal('version', $config->getVersion());
+$view->addGlobal('site_name', $config->getSiteTitle());
 $view->addGlobal(
     'favicon_file',
     file_exists($projectRoot . '/favicon-custom.png') ? 'favicon-custom.png' : 'favicon.png',

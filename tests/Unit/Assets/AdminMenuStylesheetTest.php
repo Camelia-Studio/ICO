@@ -22,14 +22,14 @@ final class AdminMenuStylesheetTest extends TestCase
     {
         $rule = $this->extractRule('.menu-icon svg');
 
-        $this->assertStringContainsString('color: #fff;', $rule);
+        $this->assertStringContainsString('color: var(--camelia-text);', $rule);
     }
 
     public function testMenuIconHoverRuleUpdatesCurrentColorForFilledIcons(): void
     {
         $rule = $this->extractRule('.admin-menu-item:hover .menu-icon svg');
 
-        $this->assertStringContainsString('color: #2196f3;', $rule);
+        $this->assertStringContainsString('color: var(--camelia-accent);', $rule);
     }
 
     private function extractRule(string $selector): string

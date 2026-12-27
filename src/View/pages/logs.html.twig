@@ -5,17 +5,17 @@
 {% block content %}
     <div class="admin-header">
         <h1>Logs administrateurs</h1>
-        <div class="admin-actions">
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
     <div class="admin-content">
         <div class="filters">
-            <form method="get" class="filter-form">
-                <div class="filter-group">
-                    <label for="action_type">Type d'action&nbsp;:</label>
-                    <select name="action_type" id="action_type" class="form-select">
+            <form method="get" class="camelia-toolbar">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="action_type">Type d'action&nbsp;:</label>
+                    <select name="action_type" id="action_type" class="camelia-input">
                         <option value="">Toutes les actions</option>
                         {% for type in action_types %}
                             <option value="{{ type }}"
@@ -26,9 +26,9 @@
                     </select>
                 </div>
 
-                <div class="filter-group">
-                    <label for="admin">Administrateur&nbsp;:</label>
-                    <select name="admin" id="admin" class="form-select">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="admin">Administrateur&nbsp;:</label>
+                    <select name="admin" id="admin" class="camelia-input">
                         <option value="">Tous les administrateurs</option>
                         {% for admin in admins %}
                             <option value="{{ admin.id }}"
@@ -39,9 +39,9 @@
                     </select>
                 </div>
 
-                <div class="filter-group">
-                    <label for="date_range">Période&nbsp;:</label>
-                    <select name="date_range" id="date_range" class="form-select">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="date_range">Période&nbsp;:</label>
+                    <select name="date_range" id="date_range" class="camelia-input">
                         <option value="">Toutes les dates</option>
                         <option value="24h" {{ filters.date_range == '24h' ? 'selected' : '' }}>Dernières 24h</option>
                         <option value="48h" {{ filters.date_range == '48h' ? 'selected' : '' }}>Dernières 48h</option>
@@ -50,19 +50,20 @@
                     </select>
                 </div>
 
-                <button type="submit" class="action-button">Filtrer</button>
+                <button type="submit" class="camelia-button">Filtrer</button>
             </form>
         </div>
 
         <div class="logs-list">
-            <table class="admin-table">
+            <div class="camelia-table-wrap" role="region" aria-label="Logs administrateurs" tabindex="0">
+            <table class="camelia-table">
                 <thead>
                     <tr>
-                        <th>Date</th>
-                        <th>Administrateur</th>
-                        <th>Action</th>
-                        <th>Description</th>
-                        <th>Chemin</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Administrateur</th>
+                        <th scope="col">Action</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Chemin</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -77,22 +78,23 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
         </div>
 
         {% if total_pages > 1 %}
-        <div class="pagination">
+        <nav class="camelia-pagination" aria-label="Pagination">
             {% for i in 1..total_pages %}
                 <a href="?page={{ i }}&action_type={{ filters.action_type|url_encode }}&admin={{ filters.admin_id }}&date_range={{ filters.date_range|url_encode }}"
-                   class="pagination-link {{ page == i ? 'active' : '' }}">
+                   class="camelia-button{{ page == i ? '' : ' camelia-button--secondary' }}"{% if page == i %} aria-current="page"{% endif %}>
                     {{ i }}
                 </a>
             {% endfor %}
-        </div>
+        </nav>
         {% endif %}
     </div>
     <button class="scroll-top" title="Retour en haut">↑</button>
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/scroll-top.js"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
 {% endblock %}

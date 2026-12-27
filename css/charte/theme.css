@@ -1,0 +1,114 @@
+.theme-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--camelia-space-2);
+}
+
+.theme-controls[hidden] { display: none; }
+
+.theme-controls button {
+    display: inline-grid;
+    place-items: center;
+    min-height: var(--camelia-control-height);
+    border-radius: var(--camelia-radius-pill);
+    font-family: var(--camelia-font-body);
+    cursor: pointer;
+}
+
+.theme-controls button:focus-visible {
+    outline: 2px solid var(--camelia-focus);
+    outline-offset: 3px;
+}
+
+.theme-toggle {
+    width: var(--camelia-control-height);
+    padding: 0;
+    border: 0;
+    background: var(--camelia-text);
+    color: var(--camelia-bg);
+}
+
+.theme-toggle:hover {
+    background: var(--camelia-accent);
+    color: var(--camelia-on-accent);
+}
+
+.theme-icon {
+    position: relative;
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.theme-icon::before,
+.theme-icon::after {
+    position: absolute;
+    content: "";
+}
+
+.theme-icon::before {
+    inset: 0.1rem;
+    border-radius: 50%;
+    background: currentColor;
+    mask: radial-gradient(circle 0.49rem at 75% 25%, transparent 98%, black);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon::before {
+    inset: 0.32rem;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    mask: none;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon::after {
+    inset: 0;
+    background: repeating-conic-gradient(currentColor 0deg 8deg, transparent 8deg 45deg);
+    mask: radial-gradient(transparent 55%, black 56%, black 70%, transparent 71%);
+}
+
+.theme-system {
+    padding-inline: var(--camelia-space-3);
+    border: 1px solid var(--camelia-control-border);
+    background: var(--camelia-subtle);
+    color: var(--camelia-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.theme-system:hover,
+.theme-system[aria-pressed="true"] {
+    border-color: var(--camelia-accent);
+    background: var(--camelia-blush);
+    color: var(--camelia-text);
+}
+
+:root.camelia-theme-transition::view-transition { pointer-events: none; }
+
+:root.camelia-theme-transition::view-transition-old(root),
+:root.camelia-theme-transition::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+:root.camelia-theme-transition::view-transition-new(root) {
+    z-index: 2;
+    animation: camelia-theme-reveal 450ms ease-in-out both;
+}
+
+@keyframes camelia-theme-reveal {
+    from { clip-path: circle(0 at var(--camelia-reveal-x) var(--camelia-reveal-y)); }
+    to { clip-path: circle(var(--camelia-reveal-radius) at var(--camelia-reveal-x) var(--camelia-reveal-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root.camelia-theme-transition::view-transition-new(root) { animation: none; }
+}
+
+@media (max-width: 36rem) {
+    .theme-system { padding-inline: var(--camelia-space-2); }
+}
+
+@media (forced-colors: active) {
+    .theme-toggle { border: 1px solid ButtonText; }
+    .theme-icon { forced-color-adjust: none; color: ButtonText; }
+    .theme-system[aria-pressed="true"] { text-decoration: underline; }
+}

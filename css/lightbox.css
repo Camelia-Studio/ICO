@@ -1,60 +1,57 @@
-/* ============================================================
-   Lightbox — overlay
-   ============================================================ */
-
+/* Visionneuse. Toujours sombre, quel que soit le thème, pour laisser la place à l'image :
+   color-scheme fait basculer les couleurs de la charte sur leur variante sombre. */
 .lightbox {
     position: fixed;
-    inset: 0;
     z-index: 9000;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(4px);
+    color-scheme: dark;
+    background: rgb(23 20 18 / 95%);
+    color: var(--camelia-text);
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
 }
 
 .lightbox.is-open {
     opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
 }
 
 .lightbox-backdrop {
     position: absolute;
-    inset: 0;
     z-index: 0;
+    inset: 0;
     cursor: pointer;
 }
 
 .lightbox-progress {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
     z-index: 4;
+    top: 0;
+    right: 0;
+    left: 0;
     height: 3px;
-    background: transparent;
+    overflow: hidden;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;
 }
 
-.lightbox-progress.is-loading {
-    opacity: 1;
-}
+.lightbox-progress.is-loading { opacity: 1; }
 
 .lightbox-progress-bar {
-    height: 100%;
     width: 30%;
-    background: #fff;
+    height: 100%;
+    background: var(--camelia-accent);
     animation: lightbox-progress-slide 1s ease-in-out infinite;
 }
 
 @keyframes lightbox-progress-slide {
-    0%   { margin-left: -30%; }
-    100% { margin-left: 100%; }
+    from { margin-left: -30%; }
+    to { margin-left: 100%; }
 }
 
 .lightbox-media-wrap {
@@ -67,184 +64,124 @@
 
 .lightbox-img,
 .lightbox-video {
-    max-width: 90vw;
-    max-height: 90vh;
-    object-fit: contain;
     display: block;
-    border-radius: 4px;
+    max-width: 90vw;
+    max-height: calc(100vh - 9rem);
+    border-radius: var(--camelia-radius-control);
+    object-fit: contain;
 }
 
-/* ============================================================
-   Barre d'icônes (desktop)
-   ============================================================ */
-
+/* Boutons */
 .lightbox-topbar {
     position: absolute;
-    top: 0;
-    right: 0;
     z-index: 2;
+    top: var(--camelia-space-3);
+    right: var(--camelia-space-3);
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 14px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+    gap: var(--camelia-space-2);
 }
 
-.lb-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #e0e0e0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 0.9rem;
+.lb-btn,
+.lb-nav,
+.lightbox-close-mobile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--camelia-control-height);
+    height: var(--camelia-control-height);
+    border: 1px solid var(--camelia-control-border);
+    border-radius: 50%;
+    background: var(--camelia-surface);
+    color: var(--camelia-text);
+    font-size: 1rem;
+    line-height: 1;
     text-decoration: none;
-    transition: background 0.15s;
-    flex-shrink: 0;
+    cursor: pointer;
 }
 
-.lb-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
-    color: #fff;
+.lb-btn:hover,
+.lb-nav:hover,
+.lightbox-close-mobile:hover {
+    background: var(--camelia-blush);
+    color: var(--camelia-text);
+}
+
+.lb-btn.is-playing {
+    border-color: var(--camelia-accent);
+    background: var(--camelia-accent);
+    color: var(--camelia-on-accent);
 }
 
 .lb-fullscreen-btn .icon-compress { display: none; }
 .lb-fullscreen-btn.is-fullscreen .icon-expand { display: none; }
 .lb-fullscreen-btn.is-fullscreen .icon-compress { display: block; }
 
-.lb-btn.is-playing {
-    background: rgba(33, 150, 243, 0.4);
-    color: #90caf9;
-    border-color: rgba(33, 150, 243, 0.3);
-}
-
-.lb-btn[data-action="close"] {
-    background: rgba(200, 50, 50, 0.25);
-    color: #ff8a80;
-    border-color: rgba(200, 50, 50, 0.2);
-}
-
-.lb-btn[data-action="close"]:hover {
-    background: rgba(200, 50, 50, 0.5);
-}
-
 .lb-sep {
     width: 1px;
-    height: 20px;
-    background: rgba(255, 255, 255, 0.15);
-    margin: 0 2px;
-    flex-shrink: 0;
+    height: 1.25rem;
+    background: var(--camelia-control-border);
 }
 
 .lb-slideshow-interval {
-    width: 44px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 6px;
-    color: #e0e0e0;
-    font-size: 0.8rem;
-    padding: 5px 4px;
+    width: 3.5rem;
+    height: var(--camelia-control-height);
+    border: 1px solid var(--camelia-control-border);
+    border-radius: var(--camelia-radius-control);
+    background: var(--camelia-surface);
+    color: var(--camelia-text);
+    font: inherit;
     text-align: center;
-    height: 36px;
 }
-
-/* ============================================================
-   Flèches de navigation (desktop, apparaissent au survol)
-   ============================================================ */
 
 .lb-nav {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
     z-index: 2;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s, background 0.15s;
-    pointer-events: none;
+    top: 50%;
+    font-size: 1.75rem;
+    transform: translateY(-50%);
 }
 
-.lightbox:hover .lb-nav {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.lb-nav:hover {
-    background: rgba(255, 255, 255, 0.28);
-}
-
-.lb-prev { left: 14px; }
-.lb-next { right: 14px; }
-
-/* ============================================================
-   Compteur
-   ============================================================ */
+.lb-prev { left: var(--camelia-space-3); }
+.lb-next { right: var(--camelia-space-3); }
 
 .lightbox-counter {
     position: absolute;
-    bottom: 14px;
-    left: 16px;
     z-index: 2;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.75rem;
-    background: rgba(0, 0, 0, 0.45);
-    padding: 3px 10px;
-    border-radius: 10px;
+    bottom: var(--camelia-space-3);
+    left: var(--camelia-space-3);
+    padding: var(--camelia-space-1) var(--camelia-space-3);
+    border-radius: var(--camelia-radius-pill);
+    background: var(--camelia-surface);
+    color: var(--camelia-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
     pointer-events: none;
     user-select: none;
 }
 
-/* ============================================================
-   Bouton fermer mobile (toujours visible)
-   ============================================================ */
+.lightbox-counter:empty { display: none; }
 
 .lightbox-close-mobile {
-    display: none;
     position: absolute;
-    top: 12px;
-    right: 12px;
     z-index: 2;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.9rem;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
+    top: var(--camelia-space-3);
+    right: var(--camelia-space-3);
+    display: none;
 }
 
-/* ============================================================
-   Bottom sheet mobile
-   ============================================================ */
-
+/* Panneau d'actions sur mobile */
 .lightbox-sheet {
-    display: none;
     position: absolute;
+    z-index: 3;
+    right: 0;
     bottom: 0;
     left: 0;
-    right: 0;
-    z-index: 3;
-    background: rgba(18, 18, 18, 0.97);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px 14px 0 0;
-    padding: 10px 16px 24px;
+    display: none;
+    padding: var(--camelia-space-3) var(--camelia-space-4) var(--camelia-space-5);
+    border-top: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-card) var(--camelia-radius-card) 0 0;
+    background: var(--camelia-surface);
     transform: translateY(100%);
     transition: transform 0.25s ease;
     pointer-events: none;
@@ -256,67 +193,53 @@
 }
 
 .lightbox-sheet-handle {
-    width: 32px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.2);
-    margin: 0 auto 16px;
+    width: 2rem;
+    height: 0.25rem;
+    margin: 0 auto var(--camelia-space-4);
+    border-radius: var(--camelia-radius-pill);
+    background: var(--camelia-control-border);
 }
 
 .lightbox-sheet-actions {
     display: flex;
-    justify-content: space-around;
     align-items: center;
+    justify-content: space-around;
 }
 
 .lb-sheet-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    color: #ccc;
-    font-size: 0.7rem;
+    gap: var(--camelia-space-2);
+    min-width: 4rem;
+    padding: var(--camelia-space-2);
+    border: 0;
+    border-radius: var(--camelia-radius-control);
     background: none;
-    border: none;
-    cursor: pointer;
+    color: var(--camelia-text);
+    font: 700 0.75rem/1.3 var(--camelia-font-body);
     text-decoration: none;
-    padding: 8px 6px;
-    border-radius: 10px;
-    transition: background 0.15s;
-    min-width: 60px;
+    cursor: pointer;
 }
 
 .lb-sheet-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--camelia-blush);
+    color: var(--camelia-text);
 }
+
+.lb-sheet-btn.is-playing { color: var(--camelia-accent); }
 
 .lb-sheet-btn svg {
-    width: 22px;
-    height: 22px;
+    width: 1.4rem;
+    height: 1.4rem;
 }
-
-.lb-sheet-btn.is-playing {
-    color: #64b5f6;
-}
-
-/* ============================================================
-   Responsive — mobile (< 769px)
-   ============================================================ */
 
 @media (max-width: 768px) {
     .lightbox-topbar,
-    .lb-nav {
-        display: none;
-    }
+    .lb-nav { display: none; }
 
-    .lightbox-close-mobile {
-        display: flex;
-    }
-
-    .lightbox-sheet {
-        display: block;
-    }
+    .lightbox-close-mobile { display: grid; }
+    .lightbox-sheet { display: block; }
 
     .lightbox-img,
     .lightbox-video {

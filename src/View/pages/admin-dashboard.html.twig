@@ -5,11 +5,11 @@
 {% block content %}
     <div class="admin-header">
         <h1>Administration ICO</h1>
-        <div class="admin-actions">
-            <a href="index.php" target="_blank" class="action-button action-button-success">Voir la galerie publique</a>
-            <a href="galeries-privees.php?path=liste_albums_prives" class="action-button">Voir la galerie privée</a>
-            <a href="admin.php?action=show_change_password" class="action-button">Changer mon mdp</a>
-            <a href="admin.php?action=logout" class="action-button action-button-danger">Déconnexion</a>
+        <div class="camelia-actions">
+            <a href="index.php" target="_blank" class="camelia-button">Voir la galerie publique</a>
+            <a href="galeries-privees.php?path=liste_albums_prives" class="camelia-button camelia-button--secondary">Voir la galerie privée</a>
+            <a href="admin.php?action=show_change_password" class="camelia-button camelia-button--secondary">Changer mon mdp</a>
+            <a href="admin.php?action=logout" class="camelia-button camelia-button--secondary">Déconnexion</a>
         </div>
     </div>
     <div class="admin-content">
@@ -19,10 +19,10 @@
         <div class="admin-vestikan-status">
             {% if vestikanLinked %}
                 <span>Compte Vestikan lié.</span>
-                <a href="admin.php?action=unlink_vestikan" class="action-button action-button-danger">Délier mon compte Vestikan</a>
+                <a href="admin.php?action=unlink_vestikan" class="camelia-button camelia-button--danger">Délier mon compte Vestikan</a>
             {% else %}
                 <span>Aucun compte Vestikan lié.</span>
-                <a href="admin.php?action=vestikan_login" class="action-button">Lier mon compte à Vestikan</a>
+                <a href="admin.php?action=vestikan_login" class="camelia-button camelia-button--secondary">Lier mon compte à Vestikan</a>
             {% endif %}
         </div>
         {% endif %}

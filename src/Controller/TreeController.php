@@ -237,7 +237,7 @@ class TreeController
     private function createSubfolderButton(string $relativePath, string $shareOptionsMode, array $shareOptions): string
     {
         return sprintf(
-            '<button onclick="createSubfolder(\'%s\', \'%s\', %s)" class="tree-button">➕</button>',
+            '<button onclick="createSubfolder(\'%s\', \'%s\', %s)" class="tree-button" title="Nouveau sous-dossier">+</button>',
             htmlspecialchars($relativePath),
             $shareOptionsMode,
             $this->shareOptionsJsArgs($shareOptions),

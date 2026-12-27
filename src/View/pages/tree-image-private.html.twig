@@ -8,20 +8,20 @@
     <div class="admin-header">
         <h1>
             Images de : {{ albumInfo.title }}
-            <span class="private-badge">Privé</span>
-            <span class="image-count-total">{{ imageData|length }} média{{ imageData|length != 1 ? 's' : '' }}</span>
+            <span class="camelia-badge camelia-badge--accent">Privé</span>
+            <span class="camelia-badge">{{ imageData|length }} média{{ imageData|length != 1 ? 's' : '' }}</span>
         </h1>
-        <div class="admin-actions">
-            <button onclick="document.getElementById('imageUploadForm').click()" class="action-button action-button-success">
+        <div class="camelia-actions">
+            <button onclick="document.getElementById('imageUploadForm').click()" class="camelia-button">
                 Ajouter des médias
             </button>
-            <button onclick="deleteSelected()" id="deleteSelectedBtn" class="action-button action-button-danger" style="display:none">
+            <button onclick="deleteSelected()" id="deleteSelectedBtn" class="camelia-button camelia-button--danger" style="display:none">
                 Supprimer la sélection
             </button>
-            <button onclick="toggleSelectAll()" id="selectAllBtn" class="action-button">
+            <button onclick="toggleSelectAll()" id="selectAllBtn" class="camelia-button camelia-button--secondary">
                 Tout sélectionner
             </button>
-            <a href="{{ backUrl }}" class="action-button action-button-secondary">
+            <a href="{{ backUrl }}" class="camelia-button camelia-button--secondary">
                 Retour
             </a>
         </div>
@@ -70,29 +70,30 @@
     </div>
 
     <!-- Modale de confirmation de suppression d'image -->
-    <div id="deleteImageModal" class="modal">
-        <div class="modal-content">
-            <h2>Confirmer la suppression</h2>
+    <dialog id="deleteImageModal" class="camelia-dialog" aria-labelledby="deleteImageModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="deleteImageModalTitle">Confirmer la suppression</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
             <p>Êtes-vous sûr de vouloir supprimer cette image ?</p>
-            <div class="form-actions">
-                <button type="button" onclick="closeImageModal()" class="action-button action-button-secondary">Annuler</button>
-                <button type="button" onclick="confirmDeleteImage()" class="action-button action-button-danger">Supprimer</button>
+            <div class="camelia-actions form-actions">
+                <button type="button" data-camelia-close class="camelia-button camelia-button--secondary">Annuler</button>
+                <button type="button" onclick="confirmDeleteImage()" class="camelia-button camelia-button--danger">Supprimer</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modale de téléversement -->
-    <div id="uploadModal" class="modal-upload">
-        <div class="modal-content">
-            <div class="spinner"></div>
-            <p>Téléversement en cours... veuillez patienter...</p>
-        </div>
-    </div>
+    <dialog id="uploadModal" class="upload-dialog" aria-label="Téléversement" oncancel="return false">
+        <div class="spinner" aria-hidden="true"></div>
+        <p role="status">Téléversement en cours... veuillez patienter...</p>
+    </dialog>
 
     <button class="scroll-top" title="Retour en haut">↑</button>
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/tree-image.js"></script>
-    <script src="js/scroll-top.js"></script>
+    <script src="js/tree-image.js?v={{ version }}"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
 {% endblock %}

@@ -5,30 +5,31 @@
 {% block content %}
     <div class="admin-header">
         <h1>Pages "En savoir plus"</h1>
-        <div class="admin-actions">
-            <a href="pages-info.php?action=new" class="action-button action-button-success">+ Nouvelle page</a>
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <a href="pages-info.php?action=new" class="camelia-button">+ Nouvelle page</a>
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
     <div class="admin-content">
         {% if success_message != '' %}
-            <div class="message success-message">{{ success_message }}</div>
+            <div class="camelia-flash camelia-flash--success">{{ success_message }}</div>
         {% endif %}
         {% if error_message != '' %}
-            <div class="message error-message">{{ error_message }}</div>
+            <div class="camelia-flash camelia-flash--error">{{ error_message }}</div>
         {% endif %}
 
         <div class="keys-list">
-            <table class="admin-table">
+            <div class="camelia-table-wrap" role="region" aria-label="Pages" tabindex="0">
+            <table class="camelia-table">
                 <thead>
                     <tr>
-                        <th>Titre</th>
-                        <th>Slug</th>
-                        <th>Statut</th>
-                        <th>Créée le</th>
-                        <th>Modifiée le</th>
-                        <th>Actions</th>
+                        <th scope="col">Titre</th>
+                        <th scope="col">Slug</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Créée le</th>
+                        <th scope="col">Modifiée le</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,9 +39,9 @@
                         <td><code>{{ page.slug }}</code></td>
                         <td>
                             {% if page.is_published %}
-                                <span class="status-badge status-active">Publiée</span>
+                                <span class="camelia-badge camelia-badge--success">Publiée</span>
                             {% else %}
-                                <span class="status-badge status-expired">Brouillon</span>
+                                <span class="camelia-badge">Brouillon</span>
                             {% endif %}
                         </td>
                         <td>{{ page.created_at|format_date }}</td>
@@ -66,11 +67,12 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="6" class="no-data">Aucune page créée — <a href="pages-info.php?action=new" class="action-button action-button-success">créer la première</a></td>
+                        <td colspan="6" class="no-data">Aucune page créée — <a href="pages-info.php?action=new">créer la première</a></td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 
@@ -78,7 +80,7 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/scroll-top.js"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
     <script>
     function copyPageUrl(button, url) {
         navigator.clipboard.writeText(url).then(() => {

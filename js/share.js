@@ -30,11 +30,11 @@ function copyToClipboard(text, button) {
     setTimeout(() => { button.innerHTML = originalHTML; }, 2000);
 }
 
-function shareImage() {
-    copyToClipboard(window.location.href, document.querySelector('.action-button'));
+function shareImage(button) {
+    copyToClipboard(window.location.href, button);
 }
 
-function embedImage() {
+function embedImage(button) {
     const img = document.querySelector('.share-image img');
-    copyToClipboard(img.dataset.imageUrl, document.querySelector('.action-button:nth-child(2)'));
+    copyToClipboard(img.dataset.imageUrl, button);
 }

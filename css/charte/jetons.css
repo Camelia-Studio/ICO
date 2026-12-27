@@ -1,0 +1,72 @@
+@font-face {
+    font-family: "DM Sans";
+    src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Fraunces;
+    src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --camelia-font-body: "DM Sans", system-ui, sans-serif;
+    --camelia-font-display: Fraunces, Georgia, serif;
+    --camelia-space-1: 0.25rem;
+    --camelia-space-2: 0.5rem;
+    --camelia-space-3: 0.75rem;
+    --camelia-space-4: 1rem;
+    --camelia-space-5: 1.5rem;
+    --camelia-space-6: 2rem;
+    --camelia-space-7: 3rem;
+    --camelia-space-8: 4rem;
+    --camelia-radius-control: 0.75rem;
+    --camelia-radius-card: 1.5rem;
+    --camelia-radius-pill: 999px;
+    --camelia-control-height: 2.75rem;
+
+    --camelia-bg: #fbf3ea;
+    --camelia-subtle: #fffaf4;
+    --camelia-surface: #fff;
+    --camelia-text: #241813;
+    --camelia-muted: #66544c;
+    --camelia-accent: #c41649;
+    --camelia-accent-hover: #a5103d;
+    --camelia-on-accent: #fff;
+    --camelia-pink: #e97896;
+    --camelia-blush: #f5ded6;
+    --camelia-leaf: #2f594e;
+    --camelia-gold: #b7862a;
+    --camelia-line: #e5d7cf;
+    --camelia-control-border: #8e7468;
+    --camelia-focus: var(--camelia-accent);
+    color-scheme: light;
+}
+
+@supports (color: light-dark(black, white)) {
+    :root {
+        color-scheme: light dark;
+        --camelia-bg: light-dark(#fbf3ea, #171412);
+        --camelia-subtle: light-dark(#fffaf4, #1e1a18);
+        --camelia-surface: light-dark(#fff, #241f1d);
+        --camelia-text: light-dark(#241813, #efe8e3);
+        --camelia-muted: light-dark(#66544c, #b0a49d);
+        --camelia-accent: light-dark(#c41649, #ee5a7f);
+        --camelia-accent-hover: light-dark(#a5103d, #ff809f);
+        --camelia-on-accent: light-dark(#fff, #241813);
+        --camelia-pink: light-dark(#e97896, #f28aa6);
+        --camelia-blush: light-dark(#f5ded6, #3a2528);
+        --camelia-leaf: light-dark(#2f594e, #8fcab8);
+        --camelia-gold: light-dark(#b7862a, #e0b35a);
+        --camelia-line: light-dark(#e5d7cf, #463a35);
+        --camelia-control-border: light-dark(#8e7468, #a18a7f);
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+}

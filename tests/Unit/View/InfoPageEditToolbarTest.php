@@ -32,7 +32,7 @@ class InfoPageEditToolbarTest extends TestCase
         $this->assertStringContainsString('data-md-action="bold"', $output);
         $this->assertStringContainsString('data-md-action="heading"', $output);
         $this->assertStringContainsString('data-md-action="link"', $output);
-        $this->assertStringContainsString('<script src="js/markdown-toolbar.js"></script>', $output);
+        $this->assertStringContainsString('<script src="js/markdown-toolbar.js?v=test"></script>', $output);
         $this->assertStringContainsString('id="content" name="content"', $output);
     }
 

@@ -10,7 +10,7 @@ function createSubfolder(path, shareMode = 'global', shareDownload, shareSource,
     }
 
     setShareOptionsMode('create', shareMode, shareDownload, shareSource, shareShare, shareRss);
-    document.getElementById('createFolderModal').style.display = 'block';
+    document.getElementById('createFolderModal').showModal();
 }
 
 function editFolder(path, title, description, matureContent, moreInfoUrl, hasImages, zipDownload = false, shareDownload = true, shareSource = true, shareShare = true, shareRss = true, shareMode = 'global', hasSubfolders = false) {
@@ -29,12 +29,12 @@ function editFolder(path, title, description, matureContent, moreInfoUrl, hasIma
 
     const field = document.getElementById('edit_more_info_url_field');
     if (field) {
-        field.style.display = show ? 'block' : 'none';
+        field.style.display = show ? '' : 'none';
     }
 
     const zipField = document.getElementById('edit_zip_download_field');
     if (zipField) {
-        zipField.style.display = show ? 'block' : 'none';
+        zipField.style.display = show ? '' : 'none';
     }
 
     const zipCheck = document.getElementById('edit_zip_download');
@@ -44,12 +44,12 @@ function editFolder(path, title, description, matureContent, moreInfoUrl, hasIma
 
     const shareField = document.getElementById('edit_share_options_field');
     if (shareField) {
-        shareField.style.display = 'block';
+        shareField.style.display = '';
     }
 
     const applyShareField = document.getElementById('edit_apply_share_options_field');
     if (applyShareField) {
-        applyShareField.style.display = hasChildren ? 'block' : 'none';
+        applyShareField.style.display = hasChildren ? '' : 'none';
     }
 
     const applyShareCheck = document.getElementById('edit_apply_share_options_to_subfolders');
@@ -77,7 +77,7 @@ function editFolder(path, title, description, matureContent, moreInfoUrl, hasIma
     }
     toggleLinkType('edit');
 
-    document.getElementById('editFolderModal').style.display = 'block';
+    document.getElementById('editFolderModal').showModal();
 }
 
 function booleanOption(value, fallback) {
@@ -163,7 +163,7 @@ function deleteFolder(path) {
     const folderName = decodeURIComponent(path.split('/').filter(p => p).pop() || path);
     const nameEl = document.getElementById('deleteFolderName');
     if (nameEl) nameEl.textContent = folderName;
-    document.getElementById('deleteFolderModal').style.display = 'block';
+    document.getElementById('deleteFolderModal').showModal();
 }
 
 function moveFolder(path, encodedTitle) {
@@ -184,16 +184,5 @@ function moveFolder(path, encodedTitle) {
         select.appendChild(opt);
     });
 
-    document.getElementById('moveFolderModal').style.display = 'block';
+    document.getElementById('moveFolderModal').showModal();
 }
-
-function closeModal() {
-    document.getElementById('createFolderModal').style.display = 'none';
-    document.getElementById('editFolderModal').style.display = 'none';
-    document.getElementById('deleteFolderModal').style.display = 'none';
-    document.getElementById('moveFolderModal').style.display = 'none';
-}
-
-window.onclick = function (event) {
-    if (event.target.classList.contains('modal')) closeModal();
-};

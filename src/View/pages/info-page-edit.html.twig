@@ -8,44 +8,44 @@
 {% block content %}
     <div class="admin-header">
         <h1>{{ pageTitle }}</h1>
-        <div class="admin-actions">
-            <a href="pages-info.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <a href="pages-info.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
     <div class="admin-content">
         {% if error_message != '' %}
-            <div class="message error-message">{{ error_message }}</div>
+            <div class="camelia-flash camelia-flash--error">{{ error_message }}</div>
         {% endif %}
 
-        <form method="post" action="pages-info.php?action=save" class="form-container form-container-wide">
+        <form method="post" action="pages-info.php?action=save" class="camelia-form form-container form-container-wide">
             {% if isEdit %}
             <input type="hidden" name="id" value="{{ page.id }}">
             {% endif %}
 
-            <div class="form-group">
-                <label for="title">Titre de la page :</label>
-                <input type="text" id="title" name="title" required autofocus
+            <div class="camelia-field">
+                <label class="camelia-label" for="title">Titre de la page :</label>
+                <input class="camelia-input" type="text" id="title" name="title" required autofocus
                        value="{{ page.title|default('') }}"
                        oninput="syncSlug(this.value)">
             </div>
 
-            <div class="form-group">
-                <label for="slug">Slug (URL) :</label>
+            <div class="camelia-field">
+                <label class="camelia-label" for="slug">Slug (URL) :</label>
                 <div style="display:flex; gap:.5rem; align-items:center;">
-                    <input type="text" id="slug" name="slug" required
+                    <input class="camelia-input" type="text" id="slug" name="slug" required
                            value="{{ page.slug|default('') }}"
                            pattern="[a-z0-9\-]+" title="Lettres minuscules, chiffres et tirets uniquement"
                            style="flex:1;">
-                    <button type="button" class="action-button action-button-secondary"
+                    <button type="button" class="camelia-button camelia-button--secondary"
                             onclick="document.getElementById('slug').value = generateSlug(document.getElementById('title').value);"
                             title="Regénérer depuis le titre">↺</button>
                 </div>
-                <small class="form-help">Identifiant dans l'URL : <code>page.php?slug=<span id="slug-preview">{{ page.slug|default('mon-slug') }}</span></code></small>
+                <small class="camelia-help">Identifiant dans l'URL : <code>page.php?slug=<span id="slug-preview">{{ page.slug|default('mon-slug') }}</span></code></small>
             </div>
 
-            <div class="form-group">
-                <label for="content">Contenu (Markdown) :</label>
+            <div class="camelia-field">
+                <label class="camelia-label" for="content">Contenu (Markdown) :</label>
                 <div class="markdown-toolbar" data-target="content" role="toolbar" aria-label="Mise en forme Markdown">
                     <button type="button" data-md-action="heading" title="Titre">H</button>
                     <button type="button" data-md-action="bold" title="Gras"><strong>G</strong></button>
@@ -58,14 +58,14 @@
                 </div>
                 <div class="markdown-editor">
                     <textarea id="content" name="content" rows="18"
-                              class="form-textarea" style="font-family: monospace; font-size: .9rem;">{{ page.content|default('') }}</textarea>
+                              class="camelia-input">{{ page.content|default('') }}</textarea>
                     <div id="content-preview" class="markdown-preview"></div>
                 </div>
-                <small class="form-help">Le contenu est écrit en Markdown ; l'aperçu à droite reflète le rendu réel sur la page publique.</small>
+                <small class="camelia-help">Le contenu est écrit en Markdown ; l'aperçu à droite reflète le rendu réel sur la page publique.</small>
             </div>
 
-            <div class="form-group">
-                <label class="checkbox-label">
+            <div class="camelia-field">
+                <label class="camelia-check">
                     <input type="checkbox" name="is_published" value="1"
                            {{ (not isEdit or page.is_published) ? 'checked' : '' }}>
                     Page publiée (visible par les visiteurs)
@@ -73,30 +73,30 @@
             </div>
 
             {% if isEdit and albums is not null %}
-            <div class="form-group">
-                <label>Albums liés à cette page :</label>
+            <div class="camelia-field">
+                <label class="camelia-label">Albums liés à cette page :</label>
                 {% if albums is empty %}
-                    <p class="form-help">Aucun album disponible (les albums doivent contenir des images).</p>
+                    <p class="camelia-help">Aucun album disponible (les albums doivent contenir des images).</p>
                 {% else %}
                     <div class="albums-checklist">
                         {% for album in albums %}
-                        <label class="checkbox-label albums-checklist-item{{ album.other_link ? ' albums-checklist-item--other-link' : '' }}">
+                        <label class="camelia-check albums-checklist-item{{ album.other_link ? ' albums-checklist-item--other-link' : '' }}">
                             <input type="checkbox" name="album_links[]" value="{{ album.rel_path }}"
                                    {{ album.linked ? 'checked' : '' }}>
                             <span>{{ album.title }}</span>
                             {% if album.other_link %}
-                                <small class="form-help"> (lien actuel : {{ album.more_info_url }})</small>
+                                <small class="camelia-help"> (lien actuel : {{ album.more_info_url }})</small>
                             {% endif %}
                         </label>
                         {% endfor %}
                     </div>
-                    <small class="form-help">Les albums cochés afficheront un bouton "En savoir plus" pointant vers cette page.</small>
+                    <small class="camelia-help">Les albums cochés afficheront un bouton "En savoir plus" pointant vers cette page.</small>
                 {% endif %}
             </div>
             {% endif %}
 
-            <div class="form-actions">
-                <button type="submit" class="action-button">
+            <div class="camelia-actions form-actions">
+                <button type="submit" class="camelia-button">
                     {{ isEdit ? 'Enregistrer les modifications' : 'Créer la page' }}
                 </button>
             </div>
@@ -105,7 +105,7 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/markdown-toolbar.js"></script>
+    <script src="js/markdown-toolbar.js?v={{ version }}"></script>
     <script>
     function generateSlug(title) {
         const map = {

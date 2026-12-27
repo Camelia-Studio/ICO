@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/base.css"
+        ],
+        "createdAt": "2026-12-27T02:36:58.162Z",
+        "reason": "Claude: border-left on Markdown blockquote, conventional quotation styling, not a card"
+      }
+    ]
+  }
+}

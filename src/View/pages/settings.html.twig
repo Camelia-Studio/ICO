@@ -5,17 +5,17 @@
 {% block content %}
     <div class="admin-header">
         <h1>Personnalisation du site</h1>
-        <div class="admin-actions">
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
     <div class="admin-content">
         {% if success_message != '' %}
-            <div class="message success-message">{{ success_message }}</div>
+            <div class="camelia-flash camelia-flash--success">{{ success_message }}</div>
         {% endif %}
         {% if error_message != '' %}
-            <div class="message error-message">{{ error_message }}</div>
+            <div class="camelia-flash camelia-flash--error">{{ error_message }}</div>
         {% endif %}
 
         {% if has_custom_favicon %}
@@ -24,55 +24,55 @@
         </form>
         {% endif %}
 
-        <form method="post" action="personnalisation.php" class="form-container" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="site_title">Titre du site :</label>
-                <input type="text" id="site_title" name="site_title" required
+        <form method="post" action="personnalisation.php" class="camelia-form form-container" enctype="multipart/form-data">
+            <div class="camelia-field">
+                <label class="camelia-label" for="site_title">Titre du site :</label>
+                <input class="camelia-input" type="text" id="site_title" name="site_title" required
                        value="{{ site_title }}">
-                <small class="form-help">Ce titre apparaîtra dans l'en-tête des pages et la barre de titre du navigateur.</small>
+                <small class="camelia-help">Ce titre apparaîtra dans l'en-tête des pages et la barre de titre du navigateur.</small>
             </div>
-            <div class="form-group">
-                <label for="site_description">Description du site :</label>
+            <div class="camelia-field">
+                <label class="camelia-label" for="site_description">Description du site :</label>
                 <textarea id="site_description" name="site_description" rows="4"
-                          class="form-textarea">{{ site_description }}</textarea>
-                <small class="form-help">Cette description apparaît sur la page d'accueil du site.</small>
+                          class="camelia-input">{{ site_description }}</textarea>
+                <small class="camelia-help">Cette description apparaît sur la page d'accueil du site.</small>
             </div>
-            <div class="form-group">
-                <label for="project_path">Chemin d'installation :</label>
-                <input type="text" id="project_path" name="project_path"
+            <div class="camelia-field">
+                <label class="camelia-label" for="project_path">Chemin d'installation :</label>
+                <input class="camelia-input" type="text" id="project_path" name="project_path"
                        value="{{ project_path }}"
                        placeholder="Laisser vide si ICO est à la racine du domaine">
-                <small class="form-help">Sous-chemin d'installation. Laisser vide si ICO est accessible directement via "www.monsite.com".
+                <small class="camelia-help">Sous-chemin d'installation. Laisser vide si ICO est accessible directement via "www.monsite.com".
                     Sinon, indiquer le sous-chemin : par exemple "ico" si l'URL est "www.monsite.com/ico".</small>
             </div>
 
-            <div class="form-group">
-                <label for="slideshow_interval">Intervalle du diaporama :</label>
-                <input type="number" id="slideshow_interval" name="slideshow_interval"
+            <div class="camelia-field">
+                <label class="camelia-label" for="slideshow_interval">Intervalle du diaporama :</label>
+                <input class="camelia-input" type="number" id="slideshow_interval" name="slideshow_interval"
                        min="1" max="60" value="{{ slideshow_interval }}">
-                <small class="form-help">Durée en secondes entre chaque média lors du diaporama (1–60 s). Peut être ajusté directement dans la visionneuse.</small>
+                <small class="camelia-help">Durée en secondes entre chaque média lors du diaporama (1–60 s). Peut être ajusté directement dans la visionneuse.</small>
             </div>
 
-            <div class="form-group">
-                <label class="form-label">Options de partage par défaut :</label>
-                <small class="form-help">Ces valeurs pré-remplissent les cases à cocher lors de la création d'un album.</small>
+            <div class="camelia-field">
+                <label class="camelia-label">Options de partage par défaut :</label>
+                <small class="camelia-help">Ces valeurs pré-remplissent les cases à cocher lors de la création d'un album.</small>
                 <div class="share-options">
-                    <label class="toggle-label">
+                    <label class="camelia-check">
                         <input type="checkbox" name="share_default_download" id="share_default_download"
                                {{ default_share_options.download ? 'checked' : '' }}>
                         <span class="toggle-text">Autoriser le téléchargement</span>
                     </label>
-                    <label class="toggle-label">
+                    <label class="camelia-check">
                         <input type="checkbox" name="share_default_source" id="share_default_source"
                                {{ default_share_options.source ? 'checked' : '' }}>
                         <span class="toggle-text">Afficher le bouton "Source ?"</span>
                     </label>
-                    <label class="toggle-label">
+                    <label class="camelia-check">
                         <input type="checkbox" name="share_default_share" id="share_default_share"
                                {{ default_share_options.share ? 'checked' : '' }}>
                         <span class="toggle-text">Afficher le bouton "Partager"</span>
                     </label>
-                    <label class="toggle-label">
+                    <label class="camelia-check">
                         <input type="checkbox" name="share_default_rss" id="share_default_rss"
                                {{ default_share_options.rss ? 'checked' : '' }}>
                         <span class="toggle-text">Afficher le bouton du flux RSS</span>
@@ -80,23 +80,23 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="favicon">Favicon du site :</label>
+            <div class="camelia-field">
+                <label class="camelia-label" for="favicon">Favicon du site :</label>
                 <div class="favicon-preview">
                     <img src="{{ favicon_file }}" alt="Favicon actuel" width="32" height="32">
-                    <span class="form-help">Favicon actuel</span>
+                    <span class="camelia-help">Favicon actuel</span>
                 </div>
-                <input type="file" id="favicon" name="favicon" accept="image/png">
-                <small class="form-help">Image PNG uniquement, 1 Mo maximum. Laisser vide pour conserver le favicon actuel.</small>
+                <input class="camelia-input" type="file" id="favicon" name="favicon" accept="image/png">
+                <small class="camelia-help">Image PNG uniquement, 1 Mo maximum. Laisser vide pour conserver le favicon actuel.</small>
                 {% if has_custom_favicon %}
-                <button type="submit" form="reset-favicon-form" class="action-button action-button-secondary" style="margin-top: 0.5rem;">
+                <button type="submit" form="reset-favicon-form" class="camelia-button camelia-button--secondary" style="margin-top: 0.5rem;">
                     Remettre le favicon par défaut
                 </button>
                 {% endif %}
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="action-button">Enregistrer les modifications</button>
+            <div class="camelia-actions form-actions">
+                <button type="submit" class="camelia-button">Enregistrer les modifications</button>
             </div>
         </form>
     </div>

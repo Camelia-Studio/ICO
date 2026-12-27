@@ -32,7 +32,7 @@ class AdminDashboardTest extends TestCase
         $output = (string) ob_get_clean();
 
         $this->assertStringContainsString(
-            '<a href="galeries-privees.php?path=liste_albums_prives" class="action-button">Voir la galerie privée</a>',
+            '<a href="galeries-privees.php?path=liste_albums_prives" class="camelia-button camelia-button--secondary">Voir la galerie privée</a>',
             $output,
         );
     }

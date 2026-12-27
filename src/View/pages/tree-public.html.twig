@@ -5,9 +5,9 @@
 {% block content %}
     <div class="admin-header">
         <h1>Gestion de l'arborescence</h1>
-        <div class="admin-actions">
-            <button onclick="createSubfolder('./liste_albums')" class="action-button">Nouveau dossier</button>
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+        <div class="camelia-actions">
+            <button onclick="createSubfolder('./liste_albums')" class="camelia-button">Nouveau dossier</button>
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
@@ -20,34 +20,37 @@
     </div>
 
     <!-- Modal de création de dossier -->
-    <div id="createFolderModal" class="modal">
-        <div class="modal-content">
-            <h2>Créer un nouveau dossier</h2>
-            <form method="post" action="arbre.php">
+    <dialog id="createFolderModal" class="camelia-dialog" aria-labelledby="createFolderModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="createFolderModalTitle">Créer un nouveau dossier</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
+            <form class="camelia-form" method="post" action="arbre.php">
                 <input type="hidden" name="action" value="create_folder">
                 <input type="hidden" name="path" id="parentPath">
-                <div class="form-group">
-                    <label for="new_name">Nom du dossier :</label>
-                    <input type="text" id="new_name" name="new_name" required>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="new_name">Nom du dossier :</label>
+                    <input class="camelia-input" type="text" id="new_name" name="new_name" required>
                 </div>
-                <div class="form-group">
-                    <label for="description">Description :</label>
-                    <textarea id="description" name="description" rows="4" class="form-textarea"></textarea>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="description">Description :</label>
+                    <textarea id="description" name="description" rows="4" class="camelia-input"></textarea>
                 </div>
-                <div class="form-group">
-                    <label>Lien "En savoir plus" (optionnel) :</label>
+                <div class="camelia-field">
+                    <label class="camelia-label">Lien "En savoir plus" (optionnel) :</label>
                     <div class="link-type-toggle">
-                        <label><input type="radio" name="create_link_type" value="external" checked onchange="toggleLinkType('create')"> Lien externe</label>
+                        <label class="camelia-check"><input type="radio" name="create_link_type" value="external" checked onchange="toggleLinkType('create')"> Lien externe</label>
                         {% if info_pages is not empty %}
-                        <label><input type="radio" name="create_link_type" value="page" onchange="toggleLinkType('create')"> Page du site</label>
+                        <label class="camelia-check"><input type="radio" name="create_link_type" value="page" onchange="toggleLinkType('create')"> Page du site</label>
                         {% endif %}
                     </div>
                     <div id="create_link_external">
-                        <input type="url" id="more_info_url" name="more_info_url" placeholder="https://...">
+                        <input class="camelia-input" type="url" id="more_info_url" name="more_info_url" placeholder="https://...">
                     </div>
                     {% if info_pages is not empty %}
                     <div id="create_link_page" style="display:none">
-                        <select id="create_page_select" name="more_info_url" class="form-select">
+                        <select id="create_page_select" name="more_info_url" class="camelia-input">
                             <option value="">— Choisir une page —</option>
                             {% for p in info_pages %}
                             <option value="page.php?slug={{ p.slug }}">{{ p.title }}</option>
@@ -56,86 +59,89 @@
                     </div>
                     {% endif %}
                 </div>
-                <div class="form-group">
-                    <label class="toggle-label">
+                <div class="camelia-field">
+                    <label class="camelia-check">
                         <input type="checkbox" name="mature_content" id="mature_content">
                         <span class="toggle-text">Contenu réservé aux plus de 18 ans</span>
                         <span class="toggle-warning">⚠️</span>
                     </label>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Options de la page de partage :</label>
+                <div class="camelia-field">
+                    <label class="camelia-label">Options de la page de partage :</label>
                     <div class="share-mode-toggle">
-                        <label><input type="radio" name="share_options_mode" id="create_share_mode_global" value="global" checked onchange="toggleShareOptionsMode('create')"> Configuration globale</label>
-                        <label><input type="radio" name="share_options_mode" id="create_share_mode_custom" value="custom" onchange="toggleShareOptionsMode('create')"> Configuration personnalisée</label>
+                        <label class="camelia-check"><input type="radio" name="share_options_mode" id="create_share_mode_global" value="global" checked onchange="toggleShareOptionsMode('create')"> Configuration globale</label>
+                        <label class="camelia-check"><input type="radio" name="share_options_mode" id="create_share_mode_custom" value="custom" onchange="toggleShareOptionsMode('create')"> Configuration personnalisée</label>
                     </div>
                     <div class="share-options share-options-disabled" id="create_share_options_inputs">
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_download" id="create_share_download"
                                    {{ default_share_options.download ? 'checked' : '' }} disabled>
                             <span class="toggle-text">Autoriser le téléchargement</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_source" id="create_share_source"
                                    {{ default_share_options.source ? 'checked' : '' }} disabled>
                             <span class="toggle-text">Afficher le bouton "Source ?"</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_share" id="create_share_share"
                                    {{ default_share_options.share ? 'checked' : '' }} disabled>
                             <span class="toggle-text">Afficher le bouton "Partager"</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_rss" id="create_share_rss"
                                    {{ default_share_options.rss ? 'checked' : '' }} disabled>
                             <span class="toggle-text">Afficher le bouton du flux RSS</span>
                         </label>
                     </div>
                 </div>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal()" class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button">Créer</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button">Créer</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal d'édition de dossier -->
-    <div id="editFolderModal" class="modal">
-        <div class="modal-content">
-            <h2>Modifier le dossier</h2>
-            <form method="post" action="arbre.php">
+    <dialog id="editFolderModal" class="camelia-dialog" aria-labelledby="editFolderModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="editFolderModalTitle">Modifier le dossier</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
+            <form class="camelia-form" method="post" action="arbre.php">
                 <input type="hidden" name="action" value="edit_folder">
                 <input type="hidden" name="path" id="editPath">
-                <div class="form-group">
-                    <label for="edit_name">Nom du dossier :</label>
-                    <input type="text" id="edit_name" name="new_name" required>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="edit_name">Nom du dossier :</label>
+                    <input class="camelia-input" type="text" id="edit_name" name="new_name" required>
                 </div>
-                <div class="form-group">
-                    <label for="edit_description">Description :</label>
-                    <textarea id="edit_description" name="description" rows="4" class="form-textarea"></textarea>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="edit_description">Description :</label>
+                    <textarea id="edit_description" name="description" rows="4" class="camelia-input"></textarea>
                 </div>
-                <div class="form-group">
-                    <label class="toggle-label">
+                <div class="camelia-field">
+                    <label class="camelia-check">
                         <input type="checkbox" name="mature_content" id="edit_mature_content">
                         <span class="toggle-text">Contenu réservé aux plus de 18 ans</span>
                         <span class="toggle-warning">⚠️</span>
                     </label>
                 </div>
-                <div class="form-group" id="edit_more_info_url_field">
-                    <label>Lien "En savoir plus" (optionnel) :</label>
+                <div class="camelia-field" id="edit_more_info_url_field">
+                    <label class="camelia-label">Lien "En savoir plus" (optionnel) :</label>
                     <div class="link-type-toggle">
-                        <label><input type="radio" name="edit_link_type" id="edit_link_type_external" value="external" checked onchange="toggleLinkType('edit')"> Lien externe</label>
+                        <label class="camelia-check"><input type="radio" name="edit_link_type" id="edit_link_type_external" value="external" checked onchange="toggleLinkType('edit')"> Lien externe</label>
                         {% if info_pages is not empty %}
-                        <label><input type="radio" name="edit_link_type" id="edit_link_type_page" value="page" onchange="toggleLinkType('edit')"> Page du site</label>
+                        <label class="camelia-check"><input type="radio" name="edit_link_type" id="edit_link_type_page" value="page" onchange="toggleLinkType('edit')"> Page du site</label>
                         {% endif %}
                     </div>
                     <div id="edit_link_external">
-                        <input type="url" id="edit_more_info_url" name="more_info_url" placeholder="https://...">
+                        <input class="camelia-input" type="url" id="edit_more_info_url" name="more_info_url" placeholder="https://...">
                     </div>
                     {% if info_pages is not empty %}
                     <div id="edit_link_page" style="display:none">
-                        <select id="edit_page_select" name="more_info_url" class="form-select">
+                        <select id="edit_page_select" name="more_info_url" class="camelia-input">
                             <option value="">— Choisir une page —</option>
                             {% for p in info_pages %}
                             <option value="page.php?slug={{ p.slug }}">{{ p.title }}</option>
@@ -144,86 +150,92 @@
                     </div>
                     {% endif %}
                 </div>
-                <div class="form-group" id="edit_zip_download_field" style="display:none">
-                    <label class="toggle-label">
+                <div class="camelia-field" id="edit_zip_download_field" style="display:none">
+                    <label class="camelia-check">
                         <input type="checkbox" name="zip_download" id="edit_zip_download">
                         <span class="toggle-text">Autoriser le téléchargement en ZIP</span>
                     </label>
                 </div>
-                <div class="form-group" id="edit_share_options_field" style="display:none">
-                    <label class="form-label">Options de la page de partage :</label>
+                <div class="camelia-field" id="edit_share_options_field" style="display:none">
+                    <label class="camelia-label">Options de la page de partage :</label>
                     <div class="share-mode-toggle">
-                        <label><input type="radio" name="share_options_mode" id="edit_share_mode_global" value="global" checked onchange="toggleShareOptionsMode('edit')"> Configuration globale</label>
-                        <label><input type="radio" name="share_options_mode" id="edit_share_mode_custom" value="custom" onchange="toggleShareOptionsMode('edit')"> Configuration personnalisée</label>
+                        <label class="camelia-check"><input type="radio" name="share_options_mode" id="edit_share_mode_global" value="global" checked onchange="toggleShareOptionsMode('edit')"> Configuration globale</label>
+                        <label class="camelia-check"><input type="radio" name="share_options_mode" id="edit_share_mode_custom" value="custom" onchange="toggleShareOptionsMode('edit')"> Configuration personnalisée</label>
                     </div>
                     <div class="share-options share-options-disabled" id="edit_share_options_inputs">
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_download" id="edit_share_download" disabled>
                             <span class="toggle-text">Autoriser le téléchargement</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_source" id="edit_share_source" disabled>
                             <span class="toggle-text">Afficher le bouton "Source ?"</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_share" id="edit_share_share" disabled>
                             <span class="toggle-text">Afficher le bouton "Partager"</span>
                         </label>
-                        <label class="toggle-label">
+                        <label class="camelia-check">
                             <input type="checkbox" name="opt_share_rss" id="edit_share_rss" disabled>
                             <span class="toggle-text">Afficher le bouton du flux RSS</span>
                         </label>
                     </div>
                 </div>
-                <div class="form-group" id="edit_apply_share_options_field" style="display:none">
-                    <label class="toggle-label">
+                <div class="camelia-field" id="edit_apply_share_options_field" style="display:none">
+                    <label class="camelia-check">
                         <input type="checkbox" name="apply_share_options_to_subfolders" id="edit_apply_share_options_to_subfolders">
                         <span class="toggle-text">Appliquer ces options aux sous-dossiers existants</span>
                     </label>
                 </div>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal()" class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button">Enregistrer</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button">Enregistrer</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal de confirmation de suppression -->
-    <div id="deleteFolderModal" class="modal">
-        <div class="modal-content">
-            <h2>Confirmer la suppression</h2>
+    <dialog id="deleteFolderModal" class="camelia-dialog" aria-labelledby="deleteFolderModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="deleteFolderModalTitle">Confirmer la suppression</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
             <p>Êtes-vous sûr de vouloir supprimer le dossier <strong id="deleteFolderName"></strong> et tout son contenu ?</p>
-            <form method="post" action="arbre.php">
+            <form class="camelia-form" method="post" action="arbre.php">
                 <input type="hidden" name="action" value="delete_folder">
                 <input type="hidden" name="path" id="deletePath">
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal()" class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button action-button-danger">Supprimer</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button camelia-button--danger">Supprimer</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal de déplacement de dossier -->
-    <div id="moveFolderModal" class="modal">
-        <div class="modal-content">
-            <h2>Déplacer le dossier</h2>
+    <dialog id="moveFolderModal" class="camelia-dialog" aria-labelledby="moveFolderModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="moveFolderModalTitle">Déplacer le dossier</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
             <p>Déplacer <strong id="moveFolderName"></strong> vers :</p>
-            <form method="post" action="arbre.php">
+            <form class="camelia-form" method="post" action="arbre.php">
                 <input type="hidden" name="action" value="move_folder">
                 <input type="hidden" name="path" id="movePath">
-                <div class="form-group">
-                    <label for="move_dest">Dossier de destination :</label>
-                    <select id="move_dest" name="dest_path" class="form-select" required></select>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="move_dest">Dossier de destination :</label>
+                    <select id="move_dest" name="dest_path" class="camelia-input" required></select>
                 </div>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal()" class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button">Déplacer</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button">Déplacer</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <button class="scroll-top" title="Retour en haut">↑</button>
 {% endblock %}
@@ -233,6 +245,6 @@
         const allFolders = {{ allFoldersJson|raw }};
         const defaultShareOptions = {{ default_share_options|json_encode|raw }};
     </script>
-    <script src="js/tree.js"></script>
-    <script src="js/scroll-top.js"></script>
+    <script src="js/tree.js?v={{ version }}"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
 {% endblock %}

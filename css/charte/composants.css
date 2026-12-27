@@ -1,0 +1,545 @@
+/* Composants récurrents de Camélia. À charger après jetons.css et exemples.css. */
+
+/* Structure de page */
+.camelia-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--camelia-space-2);
+}
+
+.camelia-header--floating {
+    position: sticky;
+    z-index: 10;
+    top: var(--camelia-space-4);
+}
+
+.camelia-brand,
+.camelia-nav {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem;
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-card);
+    background: var(--camelia-subtle);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .camelia-brand,
+    .camelia-nav {
+        background: color-mix(in srgb, var(--camelia-subtle) 88%, transparent);
+        -webkit-backdrop-filter: blur(1.5rem);
+        backdrop-filter: blur(1.5rem);
+    }
+}
+
+.camelia-brand {
+    gap: var(--camelia-space-2);
+    min-height: var(--camelia-control-height);
+    padding-inline-end: var(--camelia-space-4);
+    border-radius: var(--camelia-radius-pill);
+    color: var(--camelia-text);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.camelia-brand img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--camelia-blush);
+    object-fit: cover;
+}
+
+.camelia-nav { flex-wrap: wrap; }
+
+.camelia-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--camelia-control-height);
+    padding-inline: var(--camelia-space-3);
+    border-radius: var(--camelia-radius-pill);
+    color: var(--camelia-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.camelia-nav a:hover,
+.camelia-nav a[aria-current="page"] {
+    background: var(--camelia-blush);
+    color: var(--camelia-text);
+}
+
+.camelia-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--camelia-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+}
+
+.camelia-hero {
+    display: grid;
+    justify-items: start;
+    gap: var(--camelia-space-4);
+}
+
+.camelia-hero > * { margin: 0; }
+
+.camelia-eyebrow {
+    margin: 0;
+    color: var(--camelia-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.camelia-hero__title {
+    font-family: var(--camelia-font-display);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    overflow-wrap: break-word;
+}
+
+.camelia-lead {
+    max-width: 38rem;
+    color: var(--camelia-muted);
+    font-size: 1.075rem;
+}
+
+.camelia-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--camelia-space-3);
+}
+
+.camelia-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--camelia-space-3) var(--camelia-space-6);
+    padding-block: var(--camelia-space-5);
+    border-top: 1px solid var(--camelia-line);
+    color: var(--camelia-muted);
+    font-size: 0.875rem;
+}
+
+.camelia-footer p { margin: 0; }
+
+.camelia-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--camelia-space-2) var(--camelia-space-5);
+}
+
+.camelia-footer a { color: inherit; }
+.camelia-footer a:hover { color: var(--camelia-accent); }
+
+/* Contenus */
+.camelia-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--camelia-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: camelia-step;
+}
+
+.camelia-steps > li { counter-increment: camelia-step; }
+
+.camelia-steps > li::before {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: var(--camelia-space-4);
+    border-radius: 50%;
+    background: var(--camelia-accent);
+    color: var(--camelia-on-accent);
+    font-family: var(--camelia-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    content: counter(camelia-step);
+}
+
+.camelia-steps :is(h2, h3, h4) {
+    margin: 0 0 var(--camelia-space-2);
+    font-family: var(--camelia-font-display);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.camelia-steps p { margin: 0; color: var(--camelia-muted); }
+
+.camelia-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--camelia-space-3);
+    margin: 0;
+}
+
+.camelia-stat {
+    display: grid;
+    gap: var(--camelia-space-2);
+    padding: var(--camelia-space-4) var(--camelia-space-5);
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-control);
+    background: var(--camelia-surface);
+}
+
+.camelia-stat dt { color: var(--camelia-muted); font-size: 0.875rem; font-weight: 700; }
+
+.camelia-stat dd {
+    margin: 0;
+    font-family: var(--camelia-font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.camelia-facts { margin: 0; }
+
+.camelia-facts > div {
+    display: grid;
+    grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+    gap: var(--camelia-space-1) var(--camelia-space-4);
+    padding-block: var(--camelia-space-3);
+    border-top: 1px solid var(--camelia-line);
+}
+
+.camelia-facts > div:first-child { border-top: 0; }
+.camelia-facts dt { color: var(--camelia-muted); font-weight: 700; }
+.camelia-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.camelia-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--camelia-space-3);
+    min-width: 0;
+}
+
+.camelia-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--camelia-blush);
+    color: var(--camelia-text);
+    font-weight: 800;
+    object-fit: cover;
+}
+
+.camelia-identity__body { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.camelia-identity__body small { color: var(--camelia-muted); font-size: 0.875rem; }
+
+.camelia-disclosure { border-block: 1px solid var(--camelia-line); }
+.camelia-disclosure + .camelia-disclosure { border-top: 0; }
+
+.camelia-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--camelia-space-4);
+    min-height: var(--camelia-control-height);
+    padding-block: var(--camelia-space-2);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.camelia-disclosure > summary::-webkit-details-marker { display: none; }
+
+.camelia-disclosure > summary::after {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-inline-end: var(--camelia-space-1);
+    border: solid var(--camelia-accent);
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: translateY(-25%) rotate(45deg);
+}
+
+.camelia-disclosure[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.camelia-disclosure > summary:hover { color: var(--camelia-accent); }
+.camelia-disclosure > :not(summary) { margin-block: 0 var(--camelia-space-4); }
+
+/* États et retours */
+.camelia-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--camelia-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.camelia-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--camelia-space-1);
+    min-height: 1.75rem;
+    padding-inline: var(--camelia-space-3);
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-pill);
+    background: var(--camelia-subtle);
+    color: var(--camelia-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.camelia-badge--accent { background: var(--camelia-blush); }
+
+.camelia-badge--success {
+    background: color-mix(in srgb, var(--camelia-leaf) 15%, var(--camelia-surface));
+    color: var(--camelia-leaf);
+}
+
+.camelia-badge--warning { background: color-mix(in srgb, var(--camelia-gold) 20%, var(--camelia-surface)); }
+
+.camelia-badge--danger {
+    border-color: var(--camelia-accent);
+    background: var(--camelia-surface);
+    color: var(--camelia-accent);
+}
+
+.camelia-flash {
+    margin: 0;
+    padding: var(--camelia-space-3) var(--camelia-space-4);
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-control);
+    background: var(--camelia-subtle);
+    color: var(--camelia-text);
+}
+
+.camelia-flash--success {
+    border-color: var(--camelia-leaf);
+    background: color-mix(in srgb, var(--camelia-leaf) 15%, var(--camelia-surface));
+}
+
+.camelia-flash--warning {
+    border-color: var(--camelia-gold);
+    background: color-mix(in srgb, var(--camelia-gold) 15%, var(--camelia-surface));
+}
+
+.camelia-flash--error { border-color: var(--camelia-accent); background: var(--camelia-blush); }
+
+.camelia-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--camelia-space-3);
+    padding: var(--camelia-space-6) var(--camelia-space-4);
+    border: 1px dashed var(--camelia-control-border);
+    border-radius: var(--camelia-radius-control);
+    color: var(--camelia-muted);
+    text-align: center;
+}
+
+.camelia-empty > * { margin: 0; }
+.camelia-empty strong { color: var(--camelia-text); }
+
+.camelia-progress { display: grid; gap: var(--camelia-space-2); }
+
+.camelia-progress__label {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--camelia-space-4);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.camelia-progress progress {
+    width: 100%;
+    height: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--camelia-control-border);
+    border-radius: var(--camelia-radius-pill);
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--camelia-surface);
+}
+
+.camelia-progress progress::-webkit-progress-bar { background: var(--camelia-surface); }
+.camelia-progress progress::-webkit-progress-value { background: var(--camelia-accent); }
+.camelia-progress progress::-moz-progress-bar { background: var(--camelia-accent); }
+
+/* Formulaires et actions */
+.camelia-form { display: grid; gap: var(--camelia-space-4); }
+.camelia-field { display: grid; gap: var(--camelia-space-1); min-width: 0; }
+.camelia-field .camelia-label { margin-bottom: 0; }
+.camelia-field--group { margin: 0; padding: 0; border: 0; }
+.camelia-field--group > legend { padding: 0; }
+.camelia-help { margin: 0; color: var(--camelia-muted); font-size: 0.875rem; }
+.camelia-error { margin: 0; color: var(--camelia-accent); font-size: 0.875rem; font-weight: 700; }
+.camelia-input[aria-invalid="true"] { border-color: var(--camelia-accent); }
+textarea.camelia-input { min-height: 7rem; resize: vertical; }
+
+select.camelia-input {
+    padding-inline-end: 2.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--camelia-accent) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--camelia-accent) 50%);
+    background-position: right 1.35rem center, right 1rem center;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+}
+
+.camelia-checks { display: grid; }
+
+.camelia-check {
+    display: flex;
+    align-items: center;
+    gap: var(--camelia-space-3);
+    min-height: var(--camelia-control-height);
+    cursor: pointer;
+}
+
+.camelia-check input {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: var(--camelia-accent);
+}
+
+.camelia-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--camelia-space-3) var(--camelia-space-4);
+}
+
+.camelia-toolbar .camelia-field { flex: 1 1 11rem; }
+.camelia-toolbar__count { flex-basis: 100%; margin: 0; color: var(--camelia-muted); font-size: 0.875rem; }
+
+.camelia-button--danger {
+    border-color: var(--camelia-accent);
+    background: transparent;
+    color: var(--camelia-accent);
+}
+
+.camelia-danger-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--camelia-space-4);
+    padding: var(--camelia-space-4) var(--camelia-space-5);
+    border: 1px dashed var(--camelia-accent);
+    border-radius: var(--camelia-radius-control);
+}
+
+.camelia-danger-zone p { margin: 0; color: var(--camelia-muted); }
+
+.camelia-share { display: grid; justify-items: start; gap: var(--camelia-space-2); }
+.camelia-share [role="status"] { margin: 0; color: var(--camelia-muted); font-size: 0.875rem; }
+.camelia-share [hidden] { display: none; }
+
+/* Données et fenêtres */
+.camelia-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-control);
+    background: var(--camelia-surface);
+}
+
+.camelia-table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.camelia-table caption { padding: var(--camelia-space-3) var(--camelia-space-4); font-weight: 700; text-align: left; }
+
+.camelia-table th,
+.camelia-table td {
+    padding: var(--camelia-space-3) var(--camelia-space-4);
+    border-top: 1px solid var(--camelia-line);
+}
+
+.camelia-table thead th { background: var(--camelia-subtle); }
+.camelia-table .camelia-table__number { font-variant-numeric: tabular-nums; text-align: right; }
+
+.camelia-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--camelia-space-3) var(--camelia-space-4);
+}
+
+.camelia-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 1px solid var(--camelia-line);
+    border-radius: var(--camelia-radius-card);
+    background: var(--camelia-surface);
+    color: var(--camelia-text);
+}
+
+.camelia-dialog::backdrop { background: rgb(23 20 18 / 60%); }
+
+.camelia-dialog__content { display: grid; gap: var(--camelia-space-4); padding: var(--camelia-space-5); }
+.camelia-dialog__content > * { margin: 0; }
+
+.camelia-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--camelia-space-4);
+}
+
+.camelia-dialog__header > :first-child {
+    margin: 0;
+    font-family: var(--camelia-font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.camelia-dialog__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--camelia-control-height);
+    height: var(--camelia-control-height);
+    padding: 0;
+    border: 1px solid var(--camelia-control-border);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: 1.5rem/1 var(--camelia-font-body);
+    cursor: pointer;
+}
+
+.camelia-dialog__close:hover { background: var(--camelia-blush); }
+
+:is(.camelia-brand, .camelia-nav a, .camelia-footer a, .camelia-check input, .camelia-table-wrap,
+    .camelia-disclosure > summary, .camelia-dialog__close):focus-visible {
+    outline: 2px solid var(--camelia-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 30rem) {
+    .camelia-facts > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (forced-colors: active) {
+    .camelia-steps > li::before { border: 1px solid; }
+    select.camelia-input { -webkit-appearance: auto; appearance: auto; background-image: none; }
+    .camelia-progress progress { -webkit-appearance: auto; appearance: auto; }
+}

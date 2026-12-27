@@ -5,11 +5,11 @@
 {% block content %}
     <div class="admin-header">
         <h1>Gestion des utilisateurs</h1>
-        <div class="admin-actions">
-            <button onclick="openAddModal()" class="action-button action-button-success">
+        <div class="camelia-actions">
+            <button onclick="openAddModal()" class="camelia-button">
                 Ajouter un utilisateur
             </button>
-            <a href="admin.php" class="action-button action-button-secondary">Retour</a>
+            <a href="admin.php" class="camelia-button camelia-button--secondary">Retour</a>
         </div>
     </div>
 
@@ -17,14 +17,15 @@
         {% include 'partials/messages.html.twig' %}
 
         <div class="users-list">
-            <table class="admin-table">
+            <div class="camelia-table-wrap" role="region" aria-label="Utilisateurs" tabindex="0">
+            <table class="camelia-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Identifiant</th>
-                        <th>Rôle</th>
-                        <th>Date de création</th>
-                        <th>Actions</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Identifiant</th>
+                        <th scope="col">Rôle</th>
+                        <th scope="col">Date de création</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -34,7 +35,7 @@
                         <td>
                             {{ user.username }}
                             {% if user.is_main %}
-                                <span class="admin-badge">
+                                <span class="camelia-badge camelia-badge--accent">
                                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M12 2l3 7h7l-6 4 3 7-7-4-7 4 3-7-6-4h7z"/>
                                     </svg>
@@ -44,7 +45,7 @@
                         </td>
                         <td>{{ user.role_label }}</td>
                         <td>{{ user.created_at|format_date }}</td>
-                        <td class="table-actions">
+                        <td class="actions-cell">
                             {% if user.can_manage %}
                             <button onclick="editUser(this)"
                                 data-user-id="{{ user.id }}"
@@ -67,23 +68,27 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 
     <!-- Modal d'ajout -->
-    <div id="addUserModal" class="modal">
-        <div class="modal-content">
-            <h2>Ajouter un utilisateur</h2>
-            <form method="post" action="utilisateurs.php">
+    <dialog id="addUserModal" class="camelia-dialog" aria-labelledby="addUserModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="addUserModalTitle">Ajouter un utilisateur</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
+            <form class="camelia-form" method="post" action="utilisateurs.php">
                 <input type="hidden" name="action" value="add">
-                <div class="form-group">
-                    <label for="username">Identifiant :</label>
-                    <input type="text" id="username" name="username" required>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="username">Identifiant :</label>
+                    <input class="camelia-input" type="text" id="username" name="username" required>
                 </div>
-                <div class="form-group">
-                    <label for="password">Mot de passe :</label>
-                    <input type="password" id="password" name="password" required minlength="12">
-                    <small class="form-help">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="password">Mot de passe :</label>
+                    <input class="camelia-input" type="password" id="password" name="password" required minlength="12">
+                    <small class="camelia-help">
                         Le mot de passe doit contenir au moins :
                         <ul>
                             <li>12 caractères</li>
@@ -94,18 +99,18 @@
                         </ul>
                     </small>
                 </div>
-                <div class="form-group">
-                    <label for="role">Rôle :</label>
-                    <select id="role" name="role" required data-role-select data-album-target="add-private-albums">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="role">Rôle :</label>
+                    <select class="camelia-input" id="role" name="role" required data-role-select data-album-target="add-private-albums">
                         {% for value, label in roles %}
                             <option value="{{ value }}">{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
-                <fieldset id="add-private-albums" class="form-group private-album-access" hidden>
-                    <legend>Albums privés accessibles</legend>
+                <fieldset id="add-private-albums" class="camelia-field camelia-field--group" hidden>
+                    <legend class="camelia-label">Albums privés accessibles</legend>
                     {% for album in privateAlbums %}
-                        <label>
+                        <label class="camelia-check">
                             <input type="checkbox" name="private_albums[]" value="{{ album.identifier }}">
                             {{ album.title }} <small>({{ album.path }})</small>
                         </label>
@@ -113,30 +118,33 @@
                         <p>Aucun album privé disponible.</p>
                     {% endfor %}
                 </fieldset>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal('addUserModal')"
-                        class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button">Ajouter</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close
+                        class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button">Ajouter</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal d'édition -->
-    <div id="editUserModal" class="modal">
-        <div class="modal-content">
-            <h2>Modifier l'utilisateur</h2>
-            <form method="post" action="utilisateurs.php">
+    <dialog id="editUserModal" class="camelia-dialog" aria-labelledby="editUserModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="editUserModalTitle">Modifier l'utilisateur</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
+            <form class="camelia-form" method="post" action="utilisateurs.php">
                 <input type="hidden" name="action" value="edit">
                 <input type="hidden" name="user_id" id="edit_user_id">
-                <div class="form-group">
-                    <label for="edit_username">Identifiant :</label>
-                    <input type="text" id="edit_username" name="username" required>
+                <div class="camelia-field">
+                    <label class="camelia-label" for="edit_username">Identifiant :</label>
+                    <input class="camelia-input" type="text" id="edit_username" name="username" required>
                 </div>
-                <div class="form-group">
-                    <label for="edit_password">Nouveau mot de passe (laisser vide pour ne pas changer) :</label>
-                    <input type="password" id="edit_password" name="password" minlength="12">
-                    <small class="form-help">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="edit_password">Nouveau mot de passe (laisser vide pour ne pas changer) :</label>
+                    <input class="camelia-input" type="password" id="edit_password" name="password" minlength="12">
+                    <small class="camelia-help">
                         Le mot de passe doit contenir au moins :
                         <ul>
                             <li>12 caractères</li>
@@ -147,18 +155,18 @@
                         </ul>
                     </small>
                 </div>
-                <div class="form-group">
-                    <label for="edit_role">Rôle :</label>
-                    <select id="edit_role" name="role" required data-role-select data-album-target="edit-private-albums">
+                <div class="camelia-field">
+                    <label class="camelia-label" for="edit_role">Rôle :</label>
+                    <select class="camelia-input" id="edit_role" name="role" required data-role-select data-album-target="edit-private-albums">
                         {% for value, label in roles %}
                             <option value="{{ value }}">{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
-                <fieldset id="edit-private-albums" class="form-group private-album-access" hidden>
-                    <legend>Albums privés accessibles</legend>
+                <fieldset id="edit-private-albums" class="camelia-field camelia-field--group" hidden>
+                    <legend class="camelia-label">Albums privés accessibles</legend>
                     {% for album in privateAlbums %}
-                        <label>
+                        <label class="camelia-check">
                             <input type="checkbox" name="private_albums[]" value="{{ album.identifier }}">
                             {{ album.title }} <small>({{ album.path }})</small>
                         </label>
@@ -166,36 +174,39 @@
                         <p>Aucun album privé disponible.</p>
                     {% endfor %}
                 </fieldset>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal('editUserModal')"
-                        class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button">Modifier</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close
+                        class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button">Modifier</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal de suppression -->
-    <div id="deleteUserModal" class="modal">
-        <div class="modal-content">
-            <h2>Confirmer la suppression</h2>
+    <dialog id="deleteUserModal" class="camelia-dialog" aria-labelledby="deleteUserModalTitle">
+        <div class="camelia-dialog__content">
+            <div class="camelia-dialog__header">
+                <h2 id="deleteUserModalTitle">Confirmer la suppression</h2>
+                <button class="camelia-dialog__close" type="button" data-camelia-close aria-label="Fermer">×</button>
+            </div>
             <p>Êtes-vous sûr de vouloir supprimer cet utilisateur ?</p>
-            <form method="post" action="utilisateurs.php">
+            <form class="camelia-form" method="post" action="utilisateurs.php">
                 <input type="hidden" name="action" value="delete">
                 <input type="hidden" name="user_id" id="delete_user_id">
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal('deleteUserModal')"
-                        class="action-button action-button-secondary">Annuler</button>
-                    <button type="submit" class="action-button action-button-danger">Supprimer</button>
+                <div class="camelia-actions form-actions">
+                    <button type="button" data-camelia-close
+                        class="camelia-button camelia-button--secondary">Annuler</button>
+                    <button type="submit" class="camelia-button camelia-button--danger">Supprimer</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <button class="scroll-top" title="Retour en haut">↑</button>
 {% endblock %}
 
 {% block scripts %}
-    <script src="js/users.js"></script>
-    <script src="js/scroll-top.js"></script>
+    <script src="js/users.js?v={{ version }}"></script>
+    <script src="js/scroll-top.js?v={{ version }}"></script>
 {% endblock %}
